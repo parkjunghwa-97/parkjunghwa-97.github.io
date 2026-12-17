@@ -167,20 +167,89 @@
       }
     });
 
-    function handleContactSubmit(event){
-      const form = event.target;
-      const submitBtn = form.querySelector('.submit-btn');
-      const successBox = document.getElementById('formSuccess');
+    var contactSubmitting = false;
+    var CONTACT_TIMEOUT_MS = 15000;
 
+    function showContactError(message){
+      var errorBox = document.getElementById('formError');
+      if(!errorBox){
+        errorBox = document.createElement('div');
+        errorBox.id = 'formError';
+        errorBox.className = 'form-success';
+        errorBox.style.display = 'none';
+        var successBox = document.getElementById('formSuccess');
+        if(successBox && successBox.parentNode){
+          successBox.parentNode.insertBefore(errorBox, successBox);
+        }
+      }
+      errorBox.textContent = message;
+      errorBox.style.display = 'block';
+    }
+
+    function handleContactSubmit(event){
+      event.preventDefault();
+      var form = event.target;
+      if(contactSubmitting){ return; }
+      var submitBtn = form.querySelector('.submit-btn');
+      var successBox = document.getElementById('formSuccess');
+      var errorBox = document.getElementById('formError');
+      if(successBox){ successBox.style.display = 'none'; }
+      if(errorBox){ errorBox.style.display = 'none'; }
+
+      contactSubmitting = true;
       submitBtn.disabled = true;
       submitBtn.textContent = '접수 중...';
 
-      setTimeout(function(){
-        successBox.style.display = 'block';
-        submitBtn.disabled = false;
-        submitBtn.textContent = '📝 상담 예약하기';
-        form.reset();
-      }, 1200);
+      var controller = null;
+      var timer = null;
+      try{ controller = new AbortController(); }catch(err){ controller = null; }
+      var body = new URLSearchParams();
+      var fields = form.querySelectorAll('input[name], select[name], textarea[name]');
+      for(var i=0;i<fields.length;i++){
+        var f = fields[i];
+        if(f.type === 'checkbox'){
+          if(f.checked){ body.append(f.name, f.value || 'on'); }
+        }else{
+          body.append(f.name, f.value || '');
+        }
+      }
+
+      var fetchOpts = { method:'POST', body: body, redirect: 'follow' };
+      if(controller){ fetchOpts.signal = controller.signal; }
+      timer = setTimeout(function(){
+        if(controller){ controller.abort(); }
+      }, CONTACT_TIMEOUT_MS);
+
+      fetch(form.action, fetchOpts)
+        .then(function(res){
+          return res.text().then(function(text){
+            var data = null;
+            try{ data = JSON.parse(text); }catch(err){ data = null; }
+            if(!res.ok || !data || data.result !== 'success'){
+              throw new Error((data && data.message) ? data.message : ('접수 확인 실패 (' + res.status + ')'));
+            }
+            return data;
+          });
+        })
+        .then(function(data){
+          clearTimeout(timer);
+          contactSubmitting = false;
+          submitBtn.disabled = false;
+          submitBtn.textContent = '📝 상담 예약하기';
+          if(successBox){
+            successBox.innerHTML = '상담 예약이 접수되었습니다.<br>접수번호: ' + String(data.receptionId || '').replace(/[<>&]/g, '') + '<br>확인 후 빠르게 연락드리겠습니다.';
+            successBox.style.display = 'block';
+          }
+          form.reset();
+        })
+        .catch(function(err){
+          clearTimeout(timer);
+          contactSubmitting = false;
+          submitBtn.disabled = false;
+          submitBtn.textContent = '📝 상담 예약하기';
+          var timedOut = err && (err.name === 'AbortError');
+          showContactError((timedOut ? '접수 확인이 늦어지고 있습니다.' : '접수에 실패했습니다.') + ' 입력하신 내용은 그대로 남아 있습니다. 잠시 후 다시 시도해 주세요. 계속 안 되면 카카오톡 상담(http://pf.kakao.com/_lxhwGX) 또는 전화 010-4122-9207로 연락주세요.');
+        });
     }
 
 
