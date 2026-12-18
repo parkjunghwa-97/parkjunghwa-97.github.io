@@ -214,6 +214,26 @@ function buildFaqSchema(faqEntries) {
   };
 }
 
+function buildServiceSchema(item, domain, canonicalUrl) {
+  const schema = {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    name: (item.region || '') + ' ' + (item.service || ''),
+    serviceType: item.service || '',
+    description: item.metaDescription || '',
+    url: canonicalUrl,
+    areaServed: { '@type': 'Place', name: item.region || '' },
+    provider: {
+      '@type': 'LocalBusiness',
+      '@id': domain + '/#business',
+      name: '기프트클린',
+      telephone: '+82-10-4122-9207',
+      url: domain + '/'
+    }
+  };
+  return schema;
+}
+
 export function buildCanonicalUrl(domain, slug) {
   return domain + '/' + slug + '/';
 }
@@ -226,7 +246,7 @@ export function renderLandingPage(item, ctx) {
     ? resolveAbsoluteUrl(domain, item.heroImage)
     : resolveAbsoluteUrl(domain, (ctx.settings && ctx.settings.assets && ctx.settings.assets.ogImage) || 'logo.png');
 
-  const jsonLdBlocks = [buildBreadcrumbSchema(item, domain, canonicalUrl)];
+  const jsonLdBlocks = [buildBreadcrumbSchema(item, domain, canonicalUrl), buildServiceSchema(item, domain, canonicalUrl)];
   const faqSchema = buildFaqSchema(faqEntries);
   if (faqSchema) {
     jsonLdBlocks.push(faqSchema);
