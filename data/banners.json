@@ -6,7 +6,9 @@
     "button": "화재복구 안내 보기",
     "link": "/fire-restoration/",
     "visible": true,
-    "sort": 1
+    "sort": 1,
+    "button2": "현장 사진으로 상담하기",
+    "link2": "#contact"
   },
   {
     "id": "banner-002",
