@@ -808,6 +808,8 @@
           description: cleanText(item && item.description),
           button: cleanText(item && item.button),
           link: cleanText(item && item.link),
+          button2: cleanText(item && item.button2),
+          link2: cleanText(item && item.link2),
           visible: cleanVisible(item && item.visible),
           sort: cleanSort(item && item.sort)
         };
@@ -817,17 +819,17 @@
         return item.visible && item.title && item.description;
       }
 
-      function createBannerButton(item,index){
-        if(!item.button){return null;}
+      function createBannerButton(label,link,secondary){
+        if(!label){return null;}
 
         var button=document.createElement('a');
-        button.className='hero-btn' + (index ? ' secondary' : '');
-        button.href=item.link || '#contact';
-        button.textContent=item.button;
+        button.className='hero-btn' + (secondary ? ' secondary' : '');
+        button.href=link || '#contact';
+        button.textContent=label;
         button.addEventListener('click',function(event){
-          var link=item.link || '';
-          if(link.charAt(0) !== '#'){return;}
-          var pageId=link.slice(1);
+          var target=link || '';
+          if(target.charAt(0) !== '#'){return;}
+          var pageId=target.slice(1);
           if(!pageId || !document.getElementById(pageId) || typeof showPage !== 'function'){return;}
           event.preventDefault();
           showPage(pageId);
@@ -850,11 +852,13 @@
         description.textContent=item.description;
         article.appendChild(description);
 
-        var button=createBannerButton(item,index);
-        if(button){
+        var button=createBannerButton(item.button,item.link,index>0);
+        var button2=createBannerButton(item.button2,item.link2,true);
+        if(button || button2){
           var cta=document.createElement('div');
           cta.className='hero-cta';
-          cta.appendChild(button);
+          if(button){cta.appendChild(button);}
+          if(button2){cta.appendChild(button2);}
           article.appendChild(cta);
         }
 
