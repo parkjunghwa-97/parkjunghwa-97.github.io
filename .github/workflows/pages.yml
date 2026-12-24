@@ -1,6 +1,8 @@
 name: Deploy static site to GitHub Pages
 
 on:
+  schedule:
+    - cron: '17 0,12 * * *'
   push:
     branches: ["main"]
   workflow_dispatch:
@@ -27,14 +29,28 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 20
-      - name: Build landing pages + sitemap
-        run: node scripts/build-landing-pages.mjs
+      - name: Stage reviewed static pages
+        run: python3 scripts/stage.py
+      - uses: actions/cache/restore@v4
+        with:
+          path: .rss-cache
+          key: official-rss-v1-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: official-rss-v1-
+      - name: Refresh public blog text in production staging directory
+        run: |
+          mkdir -p .rss-cache
+          cp -n scripts/rss-seed/*.json .rss-cache/
+          python3 scripts/sync.py _site .rss-cache
+      - uses: actions/cache/save@v4
+        with:
+          path: .rss-cache
+          key: official-rss-v1-${{ github.run_id }}-${{ github.run_attempt }}
       - name: Setup Pages
         uses: actions/configure-pages@v5
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v4
         with:
-          path: '.'
+          path: '_site'
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4

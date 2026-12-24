@@ -32,10 +32,6 @@
         scheduleAboutLanding(target);
       }
       if(window.initSliders){setTimeout(window.initSliders, 80);}
-      if(window.preloadSliderImages){setTimeout(function(){window.preloadSliderImages(target || document);}, 90);}
-      if(window.preloadSliderImages){setTimeout(function(){window.preloadSliderImages(target || document);}, 90);}
-      if(window.initSliders){setTimeout(window.initSliders, 80);}
-      if(window.initSliders){setTimeout(window.initSliders, 80);}
     }
 
     function scheduleAboutLanding(target){
@@ -263,9 +259,9 @@
           clearTimeout(timer);
           contactSubmitting = false;
           submitBtn.disabled = false;
-          submitBtn.textContent = '📝 상담 예약하기';
+          submitBtn.textContent = '견적 문의 남기기';
           if(successBox){
-            successBox.innerHTML = '상담 예약이 접수되었습니다.<br>접수번호: ' + String(data.receptionId).replace(/[<>&]/g, '') + '<br>확인 후 빠르게 연락드리겠습니다.';
+            successBox.innerHTML = '견적 문의가 접수되었습니다.<br>접수번호: ' + String(data.receptionId).replace(/[<>&]/g, '') + '<br>확인 후 빠르게 연락드리겠습니다.';
             successBox.style.display = 'block';
           }
           form.reset();
@@ -276,7 +272,7 @@
           clearTimeout(timer);
           contactSubmitting = false;
           submitBtn.disabled = false;
-          submitBtn.textContent = '📝 상담 예약하기';
+          submitBtn.textContent = '견적 문의 남기기';
           var timedOut = err && (err.name === 'AbortError');
           var noId = err && err.code === 'NO_RECEPTION_ID';
           showContactError((timedOut ? '접수 확인이 늦어지고 있습니다.' : (noId ? '접수 결과를 확인하지 못했습니다.' : '접수에 실패했습니다.')) + ' 입력하신 내용은 그대로 남아 있습니다. 잠시 후 다시 시도해 주세요. 계속 안 되면 카카오톡 상담(http://pf.kakao.com/_lxhwGX) 또는 전화 010-4122-9207로 연락주세요.');
@@ -900,7 +896,7 @@
     // PR-C1a: 구조만 추가(data/services.json은 빈 배열). 실제 12개 서비스 본문은
     // PR-C1b에서 작성 예정이며, 확정된 목록과 sort 순서는 다음과 같습니다.
     //   1 특수청소, 2 쓰레기집청소, 3 고독사 특수청소, 4 유품정리, 5 화재청소,
-    //   6 침수청소, 7 비둘기 퇴치, 8 폐기물 처리, 9 입주청소, 10 이사청소,
+    //   6 침수청소, 7 비둘기 분변 제거, 8 폐기물 처리, 9 입주청소, 10 이사청소,
     //   11 거주청소, 12 상가·식당·사무실 청소
     // 메인 브랜드 정체성은 "특수청소 중심 종합 청소업체"이며, 이 순서는 그
     // 우선순위를 반영합니다(상가·식당·사무실 청소가 메인을 대체하지 않음).
@@ -998,9 +994,9 @@
       function appendPositioningLead(fragment){
         var lead=document.createElement('p');
         lead.className='service-positioning-lead';
-        lead.appendChild(document.createTextNode('기프트클린은 특수청소를 중심으로 쓰레기집청소·고독사 특수청소·유품정리·화재·침수청소·비둘기 퇴치·폐기물 처리부터 입주·이사·거주청소, 상가·식당·사무실 청소까지 전국 출장 서비스를 진행합니다.'));
+        lead.appendChild(document.createTextNode('기프트클린은 특수청소를 중심으로 쓰레기집청소·고독사 특수청소·유품정리·화재·침수청소·비둘기 분변 제거·폐기물 처리부터 입주·이사·거주청소, 상가·식당·사무실 청소까지 전국 출장 서비스를 진행합니다.'));
         lead.appendChild(document.createElement('br'));
-        lead.appendChild(document.createTextNode('별도 출장비 없이 현장 상태를 기준으로 안내드립니다.'));
+        lead.appendChild(document.createTextNode('현장 위치와 작업 범위를 확인한 뒤 출장 조건을 안내드립니다.'));
         fragment.appendChild(lead);
       }
 
@@ -1145,31 +1141,6 @@
 
       onReady(initSectionsJson);
     })();
-
-    /* SLIDER_IMAGE_PRELOAD */
-    (function(){
-      window.preloadSliderImages=function(scope){
-        var root=scope || document;
-        var imgs=root.querySelectorAll('.review-marquee img,.cert-marquee img,.case-row img');
-        imgs.forEach(function(img,idx){
-          try{
-            if(img.closest('.case-json-card')){return;}
-            img.loading='eager';
-            img.decoding='async';
-            if(idx<4){img.fetchPriority='high';}
-            var pre=new Image();
-            pre.decoding='async';
-            pre.src=img.currentSrc || img.src;
-          }catch(e){}
-        });
-      };
-      if(document.readyState==='loading'){
-        document.addEventListener('DOMContentLoaded',function(){setTimeout(function(){window.preloadSliderImages(document);},900);});
-      }else{
-        setTimeout(function(){window.preloadSliderImages(document);},900);
-      }
-    })();
-
 
     /* UNIVERSAL_SLIDER_ZOOM */
     (function(){

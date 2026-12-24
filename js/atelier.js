@@ -1,0 +1,87 @@
+(()=>{
+ const mast=document.querySelector('.mast'),button=mast.querySelector('button'),menu=mast.querySelector('nav');
+ const quick=document.querySelector('.reach');
+ const anchor=document.createComment('상담 메뉴');
+ if(quick)quick.before(anchor);
+ const mobile=matchMedia('(max-width:800px)');
+ mobile.addEventListener('change',()=>expand(false));
+ function expand(on){
+   if(quick && on)menu.append(quick);
+   else if(quick && quick.parentNode===menu)anchor.after(quick);
+   menu.classList.toggle('open',on);
+   button.setAttribute('aria-expanded',String(on));
+   button.setAttribute("aria-label",on?"메뉴 닫기":"메뉴 열기");
+   if(on)menu.querySelector('a').focus();
+ }
+ button.onclick=()=>expand(!menu.classList.contains('open'));
+ menu.onclick=()=>expand(false);
+ button.addEventListener('keydown',e=>{if(e.key==='Tab'&&menu.classList.contains('open')){e.preventDefault();(e.shiftKey?(quick?.lastElementChild||menu.lastElementChild):menu.firstElementChild).focus()}});
+ menu.addEventListener('keydown',e=>{
+   if(e.key==='Tab'&&((e.shiftKey&&e.target===menu.firstElementChild)||(!e.shiftKey&&e.target===(quick?.lastElementChild||menu.lastElementChild)))){e.preventDefault();button.focus()}
+ });
+ mast.addEventListener('focusout',e=>{if(e.relatedTarget&&!mast.contains(e.relatedTarget))expand(false)});
+ document.addEventListener('pointerdown',e=>{if(!mast.contains(e.target))expand(false)});
+ const screen=document.querySelector('#opening');
+ function dismiss(){if(screen)screen.hidden=true}
+ document.addEventListener('keydown',e=>{
+   if(screen&&!screen.hidden&&e.key==='Tab'){e.preventDefault();screen.querySelector('button').focus();return}
+   if(e.key==='Escape'&&menu.classList.contains('open')){expand(false);button.focus()}
+ });
+ if(!screen)return;
+ let legacy;
+ function loadPanels(){
+   if(legacy)return legacy;
+   const css=document.createElement('link');
+   css.rel='stylesheet';css.href='/css/style.css';
+   const js=document.createElement('script');js.src='/js/script.js';
+   legacy=Promise.all([css,js].map(el=>new Promise((ok,fail)=>{el.onload=ok;el.onerror=fail})));
+   document.getElementById('brand-layout').before(css);
+   document.body.append(js);
+   return legacy;
+ }
+ async function route(){
+   dismiss();
+   const name=location.hash.slice(1)||'home';
+   if(!document.getElementById(name)?.classList.contains('page'))return;
+   if(name==='home'&&!legacy)return;
+   try{
+     await loadPanels();
+     if((location.hash.slice(1)||'home')===name)showPage(name,true);
+   }catch{
+     const retry=document.createElement('p');
+     retry.setAttribute('role','alert');
+     retry.textContent='화면을 불러오지 못했습니다. 새로고침하거나 카카오톡으로 문의해 주세요.';
+     mast.after(retry);
+   }
+ }
+ window.addEventListener('hashchange',route);
+ if(location.hash)route();
+ document.querySelector('.contact-form')?.addEventListener('submit',e=>{
+   if(typeof window.handleContactSubmit!=='function'){e.preventDefault();e.stopImmediatePropagation()}
+ },true);
+ document.addEventListener('focusin',e=>{if(e.target.matches('a[href*="#contact"]'))loadPanels().catch(()=>{})});
+ const raw=new URLSearchParams(location.search).get('service'); const item=new Map([['쓰레기집 청소','쓰레기집청소'],['고독사 특수청소','고독사청소'],['폐기물 처리','폐기물처리']]).get(raw)||raw;
+ const field=document.querySelector('.contact-form select[name=service]');
+ if(item&&field&&[...field.options].some(o=>o.value===item))field.value=item;
+ try{
+   if(!location.hash&&!matchMedia('(prefers-reduced-motion:reduce)').matches&&!sessionStorage.getItem('giftOpening')){
+     sessionStorage.setItem('giftOpening','once');
+     screen.hidden=false;
+     screen.querySelector('button').onclick=dismiss;
+     screen.addEventListener('wheel',e=>e.preventDefault(),{passive:false});
+     setTimeout(dismiss,3000);
+   }
+ }catch{}
+ const photos=document.querySelectorAll('[data-field-src]');
+ const loadPhoto=img=>{img.src=img.dataset.fieldSrc;img.removeAttribute('data-field-src')};
+ if('IntersectionObserver' in window){
+   const warmer=new IntersectionObserver(entries=>{
+     for(const {target,isIntersecting} of entries)if(isIntersecting){loadPhoto(target);warmer.unobserve(target)}
+   },{rootMargin:'100px'});
+   photos.forEach(img=>warmer.observe(img));
+   const observer=new IntersectionObserver(entries=>entries.forEach(e=>{
+     if(e.isIntersecting){e.target.classList.add('in');observer.unobserve(e.target)}
+   }));
+   document.querySelectorAll('.departments,.records').forEach(e=>observer.observe(e));
+ }else photos.forEach(loadPhoto);
+})();

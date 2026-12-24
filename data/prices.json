@@ -56,11 +56,29 @@
   {
     "id": "pigeon-droppings",
     "category": "비둘기 분변 제거",
-    "title": "분변 오염 제거 및 주변 청소",
+    "title": "분변 제거",
     "price": "현장 확인 후 안내",
-    "description": "분변 오염 범위와 작업 위치를 확인한 뒤 청소 범위를 안내드립니다.",
+    "description": "분변 오염 범위와 작업 위치를 확인한 뒤 안내드립니다.",
     "visible": true,
     "sort": 7
+  },
+  {
+    "id": "pigeon-nest-check",
+    "category": "비둘기 분변 제거",
+    "title": "오염 면적 확인",
+    "price": "상담 후 안내",
+    "description": "현장 상황과 접근 조건에 따라 작업 범위를 안내드립니다.",
+    "visible": true,
+    "sort": 8
+  },
+  {
+    "id": "pigeon-blocking-equipment",
+    "category": "비둘기 분변 제거",
+    "title": "작업 위치와 접근 조건",
+    "price": "별도 안내",
+    "description": "실내에서 안전하게 접근할 수 있는지 확인합니다.",
+    "visible": true,
+    "sort": 9
   },
   {
     "id": "move-cleaning-studio",
