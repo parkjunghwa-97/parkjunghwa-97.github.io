@@ -235,9 +235,7 @@
         var message = body.get('message') || '';
         body.set('message', '면적: ' + area + '평' + (message ? '\n' + message : ''));
       }
-      if(!body.get('submissionKey')){
-        body.append('submissionKey', ensureContactSubmissionKey(form).value);
-      }
+      body.set('submissionKey', ensureContactSubmissionKey(form).value);
       var fetchOpts = { method:'POST', body: body, redirect: 'follow' };
       if(controller){ fetchOpts.signal = controller.signal; }
       timer = setTimeout(function(){
