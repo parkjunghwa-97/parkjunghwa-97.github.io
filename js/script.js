@@ -229,6 +229,12 @@
         }
       }
 
+      var areaField = form.querySelector('#request-area');
+      var area = areaField ? areaField.value.trim().replace(/ *평$/, '').replace(',', '.') : '';
+      if(area){
+        var message = body.get('message') || '';
+        body.set('message', '면적: ' + area + '평' + (message ? '\n' + message : ''));
+      }
       if(!body.get('submissionKey')){
         body.append('submissionKey', ensureContactSubmissionKey(form).value);
       }
@@ -994,7 +1000,7 @@
       function appendPositioningLead(fragment){
         var lead=document.createElement('p');
         lead.className='service-positioning-lead';
-        lead.appendChild(document.createTextNode('기프트클린은 특수청소를 중심으로 쓰레기집청소·고독사 특수청소·유품정리·화재·침수청소·비둘기 분변 제거·폐기물 처리부터 입주·이사·거주청소, 상가·식당·사무실 청소까지 전국 출장 서비스를 진행합니다.'));
+        lead.appendChild(document.createTextNode('기프트클린은 특수청소를 중심으로 쓰레기집청소·고독사 특수청소·유품정리·화재·침수청소·비둘기 분변 제거·폐기물 처리부터 입주·이사·거주청소, 상가·식당·사무실 청소까지 진행합니다. 인천 부평 본사에서 수도권을 중심으로 작업하며, 서비스와 현장 여건에 따라 전국 출장 상담이 가능합니다.'));
         lead.appendChild(document.createElement('br'));
         lead.appendChild(document.createTextNode('현장 위치와 작업 범위를 확인한 뒤 출장 조건을 안내드립니다.'));
         fragment.appendChild(lead);
