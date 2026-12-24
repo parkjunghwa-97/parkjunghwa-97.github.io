@@ -1,23 +1,56 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>https://xn--vk1by2k4ygtjy88bcjm.kr/</loc>
-    <lastmod>2026-07-15</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>1.0</priority>
-  </url>
-  <url>
-    <loc>https://xn--vk1by2k4ygtjy88bcjm.kr/privacy.html</loc>
-    <lastmod>2026-07-24</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.3</priority>
-  </url>
-  <url>
-    <loc>https://xn--vk1by2k4ygtjy88bcjm.kr/fire-restoration/</loc>
-    <lastmod>2026-12-20</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <!-- LANDING_SITEMAP_START -->
-  <!-- LANDING_SITEMAP_END -->
+<url><loc>https://xn--vk1by2k4ygtjy88bcjm.kr/</loc></url>
+<url><loc>https://xn--vk1by2k4ygtjy88bcjm.kr/careers/</loc></url>
+<url><loc>https://xn--vk1by2k4ygtjy88bcjm.kr/cases/</loc></url>
+<url><loc>https://xn--vk1by2k4ygtjy88bcjm.kr/cases/bucheon-estate/</loc></url>
+<url><loc>https://xn--vk1by2k4ygtjy88bcjm.kr/cases/bupyeong-duplex/</loc></url>
+<url><loc>https://xn--vk1by2k4ygtjy88bcjm.kr/cases/namdong-restaurant/</loc></url>
+<url><loc>https://xn--vk1by2k4ygtjy88bcjm.kr/cases/new-apartment-checklist.html</loc></url>
+<url><loc>https://xn--vk1by2k4ygtjy88bcjm.kr/guide/</loc></url>
+<url><loc>https://xn--vk1by2k4ygtjy88bcjm.kr/incheon-trash-cleaning/</loc></url>
+<url><loc>https://xn--vk1by2k4ygtjy88bcjm.kr/partner.html</loc></url>
+<url><loc>https://xn--vk1by2k4ygtjy88bcjm.kr/privacy.html</loc></url>
+<url><loc>https://xn--vk1by2k4ygtjy88bcjm.kr/regions/</loc></url>
+<url><loc>https://xn--vk1by2k4ygtjy88bcjm.kr/services/</loc></url>
+<url><loc>https://xn--vk1by2k4ygtjy88bcjm.kr/services/commercial/</loc></url>
+<url><loc>https://xn--vk1by2k4ygtjy88bcjm.kr/services/commercial/building-cleaning/</loc></url>
+<url><loc>https://xn--vk1by2k4ygtjy88bcjm.kr/services/commercial/clinic-academy-retail-cleaning/</loc></url>
+<url><loc>https://xn--vk1by2k4ygtjy88bcjm.kr/services/commercial/office-cleaning/</loc></url>
+<url><loc>https://xn--vk1by2k4ygtjy88bcjm.kr/services/commercial/post-construction-cleaning/</loc></url>
+<url><loc>https://xn--vk1by2k4ygtjy88bcjm.kr/services/commercial/post-renovation-cleaning/</loc></url>
+<url><loc>https://xn--vk1by2k4ygtjy88bcjm.kr/services/commercial/restaurant-cleaning/</loc></url>
+<url><loc>https://xn--vk1by2k4ygtjy88bcjm.kr/services/commercial/store-cleaning/</loc></url>
+<url><loc>https://xn--vk1by2k4ygtjy88bcjm.kr/services/professional/</loc></url>
+<url><loc>https://xn--vk1by2k4ygtjy88bcjm.kr/services/professional/air-conditioner-cleaning/</loc></url>
+<url><loc>https://xn--vk1by2k4ygtjy88bcjm.kr/services/professional/facade-cleaning/</loc></url>
+<url><loc>https://xn--vk1by2k4ygtjy88bcjm.kr/services/professional/hood-duct-cleaning/</loc></url>
+<url><loc>https://xn--vk1by2k4ygtjy88bcjm.kr/services/professional/mold-removal/</loc></url>
+<url><loc>https://xn--vk1by2k4ygtjy88bcjm.kr/services/professional/painting/</loc></url>
+<url><loc>https://xn--vk1by2k4ygtjy88bcjm.kr/services/professional/pest-control/</loc></url>
+<url><loc>https://xn--vk1by2k4ygtjy88bcjm.kr/services/professional/pigeon-control/</loc></url>
+<url><loc>https://xn--vk1by2k4ygtjy88bcjm.kr/services/professional/pipe-cleaning/</loc></url>
+<url><loc>https://xn--vk1by2k4ygtjy88bcjm.kr/services/professional/waterproofing/</loc></url>
+<url><loc>https://xn--vk1by2k4ygtjy88bcjm.kr/services/professional/window-cleaning/</loc></url>
+<url><loc>https://xn--vk1by2k4ygtjy88bcjm.kr/services/residential/</loc></url>
+<url><loc>https://xn--vk1by2k4ygtjy88bcjm.kr/services/residential/move-in-cleaning/</loc></url>
+<url><loc>https://xn--vk1by2k4ygtjy88bcjm.kr/services/residential/move-out-cleaning/</loc></url>
+<url><loc>https://xn--vk1by2k4ygtjy88bcjm.kr/services/residential/moving-cleaning/</loc></url>
+<url><loc>https://xn--vk1by2k4ygtjy88bcjm.kr/services/residential/partial-home-cleaning/</loc></url>
+<url><loc>https://xn--vk1by2k4ygtjy88bcjm.kr/services/residential/residential-cleaning/</loc></url>
+<url><loc>https://xn--vk1by2k4ygtjy88bcjm.kr/services/restoration/</loc></url>
+<url><loc>https://xn--vk1by2k4ygtjy88bcjm.kr/services/restoration/contamination-cleanup/</loc></url>
+<url><loc>https://xn--vk1by2k4ygtjy88bcjm.kr/services/restoration/deodorizing-and-drying/</loc></url>
+<url><loc>https://xn--vk1by2k4ygtjy88bcjm.kr/services/restoration/fire-restoration/</loc></url>
+<url><loc>https://xn--vk1by2k4ygtjy88bcjm.kr/services/restoration/flood-restoration/</loc></url>
+<url><loc>https://xn--vk1by2k4ygtjy88bcjm.kr/services/restoration/leak-cleanup/</loc></url>
+<url><loc>https://xn--vk1by2k4ygtjy88bcjm.kr/services/special/</loc></url>
+<url><loc>https://xn--vk1by2k4ygtjy88bcjm.kr/services/special/estate-clearing/</loc></url>
+<url><loc>https://xn--vk1by2k4ygtjy88bcjm.kr/services/special/incident-cleaning/</loc></url>
+<url><loc>https://xn--vk1by2k4ygtjy88bcjm.kr/services/special/odor-removal/</loc></url>
+<url><loc>https://xn--vk1by2k4ygtjy88bcjm.kr/services/special/trash-cleaning/</loc></url>
+<url><loc>https://xn--vk1by2k4ygtjy88bcjm.kr/services/special/unattended-death-cleaning/</loc></url>
+<url><loc>https://xn--vk1by2k4ygtjy88bcjm.kr/services/special/vacant-property-clearing/</loc></url>
+<url><loc>https://xn--vk1by2k4ygtjy88bcjm.kr/services/special/waste-removal/</loc></url>
+<url><loc>https://xn--vk1by2k4ygtjy88bcjm.kr/terms/</loc></url>
 </urlset>
