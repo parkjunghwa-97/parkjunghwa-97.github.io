@@ -6,7 +6,7 @@ out=root/'_site'
 if out.exists():raise SystemExit('Use fresh checkout or move old _site first')
 out.mkdir()
 for p in root.iterdir():
- if p.name in {'images','css','js','data','fonts','cases','cms','services','terms','guide','careers','regions','incheon-trash-cleaning','fire-restoration'}:shutil.copytree(p,out/p.name)
+ if p.name in {'images','css','js','data','fonts','cases','cms','areas','services','terms','guide','careers','regions','incheon-trash-cleaning','fire-restoration'}:shutil.copytree(p,out/p.name)
  elif p.is_file() and (p.suffix in {'.html','.txt','.svg','.jpg','.png','.xml'} or p.name in {'CNAME','.nojekyll','favicon.ico'}):shutil.copy(p,out)
 for f in out.rglob('*.html'):
  s=f.read_text()

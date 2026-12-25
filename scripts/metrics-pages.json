@@ -5,8 +5,8 @@
   "cases/namdong-restaurant/index.html": "fac9a75aeb6ee3ee894e0d83c388a92a3ea5c3a1f19736af5420b961b6c40b86",
   "cases/new-apartment-checklist.html": "b82b2422faf13d08ff9732c0569f6c61659851341be5f84f988d6a1cef91b225",
   "guide/index.html": "2c902a9f83e2b202ecdd692d20b169e7a2c10d8fc12c4284d38653471c5f2c42",
-  "incheon-trash-cleaning/index.html": "7d4ccf43593a3de420d547588170707e69fc15728780f07c9ab0d49a174e44d4",
-  "regions/index.html": "b11fbb9fbc939c26097f088a053d7916ad55e826357cb5a5c94a1b809cf35168",
+  "incheon-trash-cleaning/index.html": "e90d2a3b5a10b49edb9bde4167f075458bdbdb06f5359c12cfb2035eb8571a21",
+  "regions/index.html": "cc224e23a419c7d82aac1f359393ccd9d63b14775490e3601dc27b597fc40640",
   "services/index.html": "35b7560a02f49599f9e35f5a4956eea926c766d49c23814e145cd1b753b71ad7",
   "services/commercial/index.html": "3d50974bed42d5d35f302d455e2ef0d428ff95cd0b2000df4d7a3d6283a8de5e",
   "services/commercial/building-cleaning/index.html": "425582f8cc1d3156bef86252814b717c17ec6477aa4b089758ad9a75861aca3f",
@@ -46,5 +46,10 @@
   "terms/index.html": "e81024f8ed2011e2f190b3503cc1b521ae970dc498878465848ae84cf883de26",
   "cases/wonmi-trash-cleaning/index.html": "3e5a06be6f8fb38c769664a8d049e9443a55ca7f2aa2379f0f4a808144daf899",
   "cases/parking-garage-soot/index.html": "8a628bab735b7e36f6540e02f0d0ecc06dd97638153c5e2c8c2de81aa1606bf1",
-  "index.html": "612cfc7931186f11fd35b3339e4348f9ca4ef4607631a75865995c081fd0d5b7"
+  "index.html": "612cfc7931186f11fd35b3339e4348f9ca4ef4607631a75865995c081fd0d5b7",
+  "areas/bupyeong/trash-cleaning/index.html": "f90a256f9d411b39025357ebcc15d4a4a577ca955f46e3501602ad5789c67876",
+  "areas/bupyeong/lonely-death-cleaning/index.html": "865ebf7e28c4f82584c4e9c4c9378941d458e016fc74c13ddfb8ded9bd962411",
+  "areas/incheon/fire-restoration/index.html": "2f3b585d1d159e53d61a14959fb74fe8f9f902f55b99e9c1429c41194b360a90",
+  "areas/bupyeong/estate-clearing/index.html": "0ae4a302c28d0be5c5c025b339595709983dd11d32ae8bc444aa23cb7dfcd021",
+  "areas/bupyeong/post-construction/index.html": "9500de156b57bf8ac6daa8468cc8704e7d316545e0bd0a1558966bb36c67aedf"
 }
