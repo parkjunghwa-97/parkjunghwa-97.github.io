@@ -260,6 +260,12 @@
           });
         })
         .then(function(data){
+          // Non-blocking aggregate only after confirmed new reception; no form values.
+          try {
+            if(data.duplicate === false && typeof window.GiftAggregateInquiry === 'function'){
+              window.GiftAggregateInquiry(true);
+            }
+          } catch(_) {}
           clearTimeout(timer);
           contactSubmitting = false;
           submitBtn.disabled = false;
