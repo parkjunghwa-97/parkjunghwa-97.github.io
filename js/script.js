@@ -201,9 +201,6 @@
     }
 
     function contactTrafficChannel(){
-      var consent = null;
-      try{ consent = document.querySelector ? document.querySelector('input[name="trafficConsent"]') : null; }catch(err){ consent = null; }
-      if(!consent || !consent.checked){ return ''; }
       var channel = '';
       try{
         var params = new URLSearchParams(window.location.search);
