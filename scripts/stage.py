@@ -41,3 +41,10 @@ for loc in ET.parse(out/'sitemap.xml').iterfind('.//{*}loc'):
   return tag[:-1]+' rel="noopener noreferrer">'
  markup=re.sub(r'<a\b[^>]*\btarget="_blank"[^>]*>',blank_rel,markup,flags=re.I)
  page.write_text(markup.replace('</head>','<link rel="icon" type="image/png" sizes="192x192" href="/favicon.png"></head>'))
+
+# Reviewed public documents only. Changes require fresh privacy review.
+import json, hashlib
+for name, digest in json.loads((root/'scripts/metrics-pages.json').read_text()).items():
+ if hashlib.sha256((root/name).read_bytes()).hexdigest()!=digest:continue
+ target=out/name
+ target.write_text(target.read_text().replace('</body>','<script defer src="/js/public-metrics.js"></script></body>'))
