@@ -1,0 +1,13 @@
+/* Approved first-consultation block and isolated estimate widget. */
+.first-consult{box-sizing:border-box;margin:22px 0 12px;padding:20px 18px;background:#fff;color:#021e42;border:1px solid #d8dfe4;border-left:3px solid #021e42;border-radius:5px;text-align:left;min-width:0}
+.first-consult h3{margin:0 0 10px!important;color:#021e42!important;font-size:20px!important;line-height:1.4!important;letter-spacing:-.035em}
+.first-consult p,#contact .first-consult p,.folio .copy .first-consult p{font:400 16px/1.7 system-ui,-apple-system,sans-serif;color:#435365;margin:0 0 16px;padding:0;word-break:keep-all}
+.first-consult-actions{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.68fr);gap:8px}
+.first-consult-actions a{box-sizing:border-box;display:flex;justify-content:center;align-items:center;text-align:center;min-height:52px;padding:11px 8px;border:1px solid #021e42;border-radius:4px;font:700 15px/1.35 system-ui,-apple-system,sans-serif;text-decoration:none;word-break:keep-all}
+.first-consult-actions .gift-consult-primary{background:#021e42;color:white}.first-consult-actions .gift-consult-secondary{background:#fff;color:#021e42}
+.gift-estimate-link{box-sizing:border-box;display:flex!important;align-items:center;justify-content:space-between;gap:12px;margin:0 0 20px;padding:15px 16px;color:#021e42!important;background:white;border:1px solid #a4b2c2;border-radius:5px;text-align:left;font:700 15px/1.5 system-ui,-apple-system,sans-serif;text-decoration:none}
+.gift-estimate-link b,.gift-estimate-link small{display:block}.gift-estimate-link small{font-size:13px;font-weight:400;color:#536373}.gift-estimate-link>span:last-child{flex:0 0 auto}
+.first-consult-actions a:focus-visible,.gift-estimate-link:focus-visible{outline:3px solid #bd8c36;outline-offset:3px}
+.folio .spread.guide-estimate-layout{display:block}.guide-estimate-layout>.spine{position:static;max-width:810px;margin:0 0 26px}.gift-estimate-embed{min-width:0;max-width:100%;scroll-margin-top:16px;margin:0 0 32px}.gift-estimate-embed iframe{display:block;width:100%;border:0;height:980px;background:white;max-width:100%}.guide-estimate-layout>.copy{max-width:1100px;margin:0 auto}
+@media(max-width:720px){.first-consult{padding:18px 15px}.gift-estimate-embed iframe{height:1490px}.guide-estimate-layout>.spine{margin-bottom:12px}}
+@media(max-width:355px){.first-consult-actions{grid-template-columns:1fr}.first-consult-actions a{min-height:48px}}

@@ -1,0 +1,135 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Js72wdjtu+QYmtxxoWsFIm2+vAriV2un1jm9TqXTcCQ=' 'sha256-FjOt3jJfKc7ArJmLDB4ceQQwqd0BJsgWNd35iUMRXuA='; style-src 'sha256-n6VH76zukxYQWxJKwLj1kCqXFQFEBtwUIJcauut7xCA='; connect-src 'none'; form-action 'none'; base-uri 'none'"><title>예상 비용 계산기 | 기프트클린</title><style>:root{--navy:#021e42;--ink:#122a42;--muted:#536373;--cream:#f9edd9;--sand:#eadcc7;--line:#ddd9d0;--soft:#fbf8f1}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:"Noto Sans KR","Apple SD Gothic Neo",system-ui,-apple-system,sans-serif;font-size:16px;line-height:1.65;color:var(--ink);background:white;word-break:keep-all;overflow-wrap:break-word}a{color:inherit;text-decoration:none}button,input{font:inherit}a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #bd8c36;outline-offset:3px}[hidden]{display:none!important}.wrap{max-width:1100px;margin:auto;padding-left:36px;padding-right:36px}.preview{background:#f0e5d5;color:#52412d;text-align:center;font-size:12px;font-weight:650;padding:7px 12px}.head{border-bottom:1px solid #e4e3df}.header-inner{min-height:79px;display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{display:flex;align-items:center;gap:13px}.brand img{width:56px;height:56px;object-fit:contain}.brand strong{display:block;color:var(--navy);font-size:23px;line-height:1.15;letter-spacing:-.06em;font-weight:850}.brand small{display:block;letter-spacing:.17em;font-weight:750;font-size:11px;margin-top:5px}.top-link{font-weight:750;color:var(--navy);text-decoration:underline;text-underline-offset:4px;padding:12px 0}.intro{background:var(--soft);border-bottom:1px solid var(--line);padding:42px 0 44px}.eyebrow{margin:0 0 10px;font-size:14px;font-weight:750;color:var(--muted)}h1,h2,h3{color:var(--navy);letter-spacing:-.045em;line-height:1.35}h1{font-size:clamp(31px,4.4vw,45px);margin:0 0 15px;font-weight:850}.intro p:last-child{max-width:790px;margin:0;color:var(--muted);font-size:16px}h2{font-size:clamp(26px,3vw,34px);margin:0 0 10px}h3{font-size:19px;margin:0 0 8px}.estimate-section{padding-top:42px;padding-bottom:43px;scroll-margin-top:16px}.section-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:22px}.lead{color:var(--muted);margin:0;font-size:16px}.tax{flex:none;background:var(--cream);border:1px solid #d6c3a3;color:#413223;font-size:14px;font-weight:750;padding:6px 12px;border-radius:3px;margin-top:24px}.estimate-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:18px;align-items:stretch}.calculator{padding:25px;border:1px solid #d5dbe0;border-radius:7px;min-width:0;background:#fff}.result-card{padding:25px;border:1px solid #d9d2c7;border-radius:7px;min-width:0;background:#fbf8f1;display:flex;flex-direction:column}fieldset{border:0;min-width:0;margin:0 0 23px;padding:0}legend{font-size:19px;font-weight:800;color:var(--navy);margin-bottom:13px;padding:0}legend span{font-size:14px;color:#687788;font-weight:750;margin-right:8px}.choices{display:grid;gap:9px;min-width:0}.services{grid-template-columns:repeat(2,minmax(0,1fr))}.bands{grid-template-columns:1fr}.choices label{position:relative;display:flex;min-width:0;cursor:pointer}.choices input{position:absolute;opacity:0;inset:0;cursor:pointer;width:100%;height:100%;margin:0}.choices span{min-height:49px;border:1px solid #bbc5cf;border-radius:4px;display:flex;justify-content:center;align-items:center;text-align:center;padding:9px 7px;flex:1;font-size:15px;font-weight:700;color:var(--navy);background:white}.choices input:checked+span{background:var(--navy);border-color:var(--navy);color:white}.choices input:focus-visible+span{outline:3px solid #bd8c36;outline-offset:3px}.hint{color:var(--muted);font-size:14px;margin:9px 0 0}.area-input{display:flex;align-items:center;gap:10px;margin-top:7px}.area-input input{width:100%;min-width:0;padding:11px 13px;font-size:18px;border:1px solid #bbc5cf;border-radius:4px;min-height:50px;color:var(--navy)}#exact-area label{font-size:15px;font-weight:700}.btn{display:inline-flex;align-items:center;justify-content:center;text-align:center;min-height:50px;font-size:15px;font-weight:750;line-height:1.35;padding:11px 12px;border:1px solid var(--navy);border-radius:4px;cursor:pointer}.primary{background:var(--navy);color:white}.outline{background:white;color:var(--navy)}.btn:hover{filter:brightness(.96)}.calculate{width:100%;font-size:16px}#error{background:#fff1ee;color:#942c21;padding:10px;margin:0 0 12px;font-size:14px;border-radius:3px}.result-eyebrow{color:var(--muted);font-size:14px;font-weight:750;margin:0 0 5px}.result-card h3{font-size:23px;margin:0 0 13px}.result-card #selection-summary{font-size:15px;color:var(--muted);margin:0 0 10px}.result-value{font-size:clamp(25px,3.4vw,39px);line-height:1.35;font-weight:850;letter-spacing:-.06em;color:var(--navy);margin:0 0 12px;overflow-wrap:anywhere}.result-detail{font-size:15px;margin:0;color:#435365;min-height:52px}.notice{border-top:1px solid #d5ccbe;margin-top:20px;padding-top:14px}.notice p{font-size:15px;line-height:1.65;color:#435365;margin:0 0 17px}.actions{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.7fr);gap:8px;margin-top:auto}.text-link{display:block;margin-top:13px;color:var(--navy);text-decoration:underline;text-underline-offset:4px;font-size:14px;font-weight:700}.privacy-note{font-size:14px;color:var(--muted);margin:14px 0 0}.extra-section{padding-top:22px;padding-bottom:45px}.extras{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:18px}.extras article{border:1px solid var(--line);padding:18px;border-radius:4px;min-width:0}.extras p{margin:0;color:var(--muted);font-size:15px}.extras .extra-value{font-size:20px;color:var(--navy);font-weight:800;margin:0 0 5px}.extra-wide{grid-column:1/-1}.extras .aircon{margin-top:9px;color:var(--navy);font-weight:680}.guide-original{border-top:1px solid var(--line);padding-top:35px;padding-bottom:45px}.copy p{color:var(--muted);margin:0 0 16px}.copy h2{margin:15px 0}.copy h3{margin:20px 0 5px}.copy table{width:100%;border-collapse:collapse;font-size:15px;table-layout:fixed;margin-bottom:16px}.copy th,.copy td{padding:11px;border:1px solid #d5dbe0;text-align:left;overflow-wrap:anywhere}.copy th{background:#f4f1e9;color:var(--navy)}.copy th:first-child{width:24%}.copy .line,.copy .apply{color:var(--navy);display:inline-block;text-decoration:underline;text-underline-offset:4px;font-weight:700;margin:0 14px 8px 0}.footer{padding:22px 0;background:var(--navy);color:white;font-size:14px}.footer a{text-decoration:underline;text-underline-offset:3px}
+@media(max-width:720px){.wrap{padding-left:22px;padding-right:22px}.header-inner{min-height:70px}.brand img{width:43px;height:43px}.brand strong{font-size:20px}.brand small{font-size:10px}.top-link{font-size:14px}.intro{padding:28px 0 31px}.desktop-break{display:none}.estimate-section{padding-top:32px;padding-bottom:28px}.section-heading{display:block;margin-bottom:17px}.tax{display:inline-block;margin-top:10px}.estimate-grid{grid-template-columns:1fr;gap:12px}.calculator,.result-card{padding:18px 15px}.result-value{font-size:31px}.extras{grid-template-columns:1fr}.extra-section{padding-bottom:35px}.extra-wide{grid-column:auto}.choices span{font-size:14px}.copy table{font-size:13px}.copy th,.copy td{padding:7px 5px}.guide-original{padding-top:25px}.actions .btn{font-size:14px;padding:10px 7px}}
+@media(max-width:355px){.wrap{padding-left:15px;padding-right:15px}.actions{grid-template-columns:1fr}.result-value{font-size:28px}.section-heading h2{font-size:26px}.top-link{font-size:13px}}
+
+.calculate:disabled{opacity:.6;cursor:not-allowed}#result-title{scroll-margin-top:20px}
+
+.wrap{max-width:1100px;padding-left:2px;padding-right:2px}.estimate-section{padding-top:12px;padding-bottom:14px}.extra-section{padding-top:16px;padding-bottom:12px}.result-value{font-size:clamp(23px,3.1vw,38px)}@media(max-width:355px){.result-value{font-size:25px}}
+</style></head><body><main id="estimate-widget-content"><section class="wrap estimate-section" id="estimate" aria-labelledby="estimate-title">
+<div class="section-heading"><div><p class="eyebrow">서비스별 비용 확인</p><h2 id="estimate-title">예상 비용 계산기</h2><p class="lead">서비스와 평수를 선택하면 참고 예상 비용을 확인할 수 있습니다.</p></div><span class="tax">부가세 포함</span></div>
+<div class="estimate-grid">
+<div class="calculator">
+<div id="estimate-form">
+<fieldset><legend><span>01</span> 서비스 선택</legend><div class="choices services">
+<label><input type="radio" name="service" value="move"><span>입주·이사청소</span></label>
+<label><input type="radio" name="service" value="construction"><span>준공청소</span></label>
+<label><input type="radio" name="service" value="trash"><span>쓰레기집청소</span></label>
+<label><input type="radio" name="service" value="death"><span>고독사청소</span></label>
+<label><input type="radio" name="service" value="fire"><span>화재복구(기본)</span></label>
+<label><input type="radio" name="service" value="estate"><span>유품정리</span></label>
+</div></fieldset>
+<fieldset id="area-field"><legend><span>02</span> 평수 확인</legend>
+<p id="area-placeholder" class="hint">먼저 서비스를 선택해 주세요.</p>
+<div id="exact-area" hidden><label for="area">실제 작업 면적(평)</label><div class="area-input"><input id="area" type="number" min="0.01" step="0.01" inputmode="decimal" autocomplete="off" placeholder="예: 18"><span>평</span></div><p class="hint">입주·준공은 입력한 평수로 평당 비용을 계산하며 최소 시작가를 적용합니다.</p></div>
+<div id="area-bands" hidden><div class="choices bands">
+<label><input type="radio" name="band" value="small"><span>10평 이하</span></label>
+<label><input type="radio" name="band" value="middle"><span>10평 초과~20평 미만</span></label>
+<label><input type="radio" name="band" value="large"><span>20평 이상</span></label>
+</div><p class="hint">20평 이상은 현장 협의 구간입니다.</p></div></fieldset>
+<p id="error" role="alert" hidden></p>
+<button class="btn primary calculate" type="button" disabled>예상 비용 확인</button>
+<noscript><p class="hint">계산기를 사용하려면 자바스크립트가 필요합니다. 아래 상담 방법으로 문의하실 수 있습니다.</p></noscript>
+</div>
+</div>
+<div class="result-card" aria-labelledby="result-title">
+<p class="result-eyebrow">03 · 결과 확인</p>
+<h3 id="result-title" tabindex="-1">예상 비용</h3>
+<div id="result-live" aria-live="polite" aria-atomic="true">
+<p id="selection-summary">서비스와 평수를 선택해 주세요.</p>
+<p id="result-value" class="result-value">선택 후 확인</p>
+<p id="result-detail" class="result-detail">현장 상태에 따라 실제 견적은 달라질 수 있습니다.</p>
+</div>
+<div class="notice"><p>비슷한 현장 기준 예상치예요. 우리 집 조건에 따라 더 낮아지거나 달라질 수 있어요.<br>정확한 금액은 카톡·전화로 편하게 물어보세요.<br>부가세 포함 · 추가 작업은 사전 안내 및 동의 후 진행</p></div>
+<div class="actions"><a class="btn primary" href="https://pf.kakao.com/_lxhwGX" target="_top">사진 없이 카카오톡 상담</a><a class="btn outline" href="tel:01041229207" target="_top">전화 상담</a></div>
+<a class="text-link" href="/#contact" target="_top">온라인 견적 문의 안내 보기</a>
+</div>
+</div>
+<p class="privacy-note">계산은 이 화면에서만 이루어지며 선택값을 저장하거나 전송하지 않습니다. 온라인 견적 접수는 성함·연락처가 필요합니다.</p>
+</section>
+<section class="wrap extra-section" aria-labelledby="extra-title"><h2 id="extra-title">추가·별도 협의 비용 기준</h2><p class="lead">아래 항목은 기본 예상 비용에 자동으로 더하지 않습니다. 필요 여부와 포함 범위를 확인한 뒤 별도 협의합니다.</p>
+<div class="extras">
+<article><h3>폐기물 처리</h3><p class="extra-value">1톤 한 차 45~55만 원</p><p>폐기물량과 처리 조건 확인 후 협의</p></article>
+<article><h3>사다리차</h3><p class="extra-value">기본 35만 원</p><p>추가 시간당 5만 원</p></article>
+<article class="extra-wide"><h3>입주·준공 별도 작업</h3><p>페인트·본드·실리콘 제거, 외창·고소 유리, 왁스 코팅 등 별도 협의</p><p class="aircon">에어컨 분해: 벽걸이 10만 원 / 스탠드 17만 원 / 4WAY 18~24만 원</p></article>
+</div>
+</section>
+</main><script>'use strict';
+const AREA_PRICES = Object.freeze({
+  move: {label:'입주·이사청소', low:15000, high:15000, minimum:300000},
+  construction: {label:'준공청소', low:15000, high:18000, minimum:350000}
+});
+const SPECIAL_PRICES = Object.freeze({
+  trash: {label:'쓰레기집청소', small:[500000,1200000], middle:[1200000,1800000], large:[1800000,null]},
+  death: {label:'고독사청소', small:[1000000,1800000], middle:[1500000,2800000], large:[2500000,null]},
+  fire: {label:'화재복구(기본)', small:[1000000,1800000], middle:[1800000,2500000], large:[2200000,null]},
+  estate: {label:'유품정리', small:[500000,1200000], middle:[1000000,1800000], large:[1800000,null]}
+});
+const BAND_LABELS = Object.freeze({small:'10평 이하',middle:'10평 초과~20평 미만',large:'20평 이상'});
+const fmt = n => new Intl.NumberFormat('ko-KR').format(n);
+const own = (obj,key) => Object.prototype.hasOwnProperty.call(obj,key);
+function calculateEstimate(service,area){
+  if(own(AREA_PRICES,service)){
+    const x=String(area).trim(), n=Number(x), price=AREA_PRICES[service];
+    if(!/^(?:\d+(?:\.\d{1,2})?|\.\d{1,2})$/.test(x)||!Number.isFinite(n)||n<=0||!Number.isSafeInteger(Math.round(n*price.high))) return null;
+    const low=Math.max(price.minimum,Math.round(n*price.low)),high=Math.max(price.minimum,Math.round(n*price.high));
+    return {selection:price.label+' · '+fmt(n)+'평',low,high,detail:(service==='move'?'평당 15,000원':'평당 15,000~18,000원')+' · 최소 시작가 '+fmt(price.minimum)+'원 적용'+(low===price.minimum?' (하한 기준 최소 시작가 반영)':'')};
+  }
+  if(own(SPECIAL_PRICES,service)&&own(BAND_LABELS,area)){
+    const price=SPECIAL_PRICES[service], [low,high]=price[area];
+    return {selection:price.label+' · '+BAND_LABELS[area],low,high,detail:high===null?'참고 시작가 '+fmt(low)+'원~ · 최종 금액은 현장 협의':''};
+  }
+  return null;
+}
+function formatResult(result){
+  if(result.high===null) return '현장 협의';
+  return result.low===result.high?fmt(result.low)+'원':fmt(result.low)+'~'+fmt(result.high)+'원';
+}
+if(typeof module!=='undefined'&&module.exports) module.exports={calculateEstimate,formatResult};
+if(typeof document!=='undefined'){
+  const form=document.getElementById('estimate-form'), area=document.getElementById('area');
+  const exact=document.getElementById('exact-area'), bands=document.getElementById('area-bands'), placeholder=document.getElementById('area-placeholder');
+  const error=document.getElementById('error'), summary=document.getElementById('selection-summary'), resultValue=document.getElementById('result-value'), detail=document.getElementById('result-detail');
+  const selected=name=>form.querySelector('input[name="'+name+'"]:checked')?.value||'';
+  function resetResult(){
+    error.hidden=true;error.textContent='';summary.textContent='서비스와 평수를 선택해 주세요.';resultValue.textContent='선택 후 확인';detail.textContent='현장 상태에 따라 실제 견적은 달라질 수 있습니다.';detail.hidden=false;
+  }
+  function showArea(){
+    const service=selected('service');
+    exact.hidden=!own(AREA_PRICES,service);bands.hidden=!own(SPECIAL_PRICES,service);placeholder.hidden=exact.hidden===false||bands.hidden===false;
+    area.disabled=exact.hidden;form.querySelectorAll('input[name="band"]').forEach(x=>{x.disabled=bands.hidden});
+  }
+  form.addEventListener('change',event=>{
+    if(event.target.name==='service'){area.value='';form.querySelectorAll('input[name="band"]').forEach(x=>x.checked=false);showArea();}
+    resetResult();
+  });
+  area.addEventListener('input',resetResult);
+  form.querySelector('button.calculate').addEventListener('click',event=>{
+    event.preventDefault();
+    const service=selected('service'), selection=own(AREA_PRICES,service)?area.value:selected('band');
+    const result=calculateEstimate(service,selection);
+    if(!result){resetResult();error.textContent=!service?'서비스를 먼저 선택해 주세요.':own(AREA_PRICES,service)?'0보다 큰 평수를 소수 둘째 자리까지 입력해 주세요.':'평수 구간을 선택해 주세요.';error.hidden=false;return;}
+    error.hidden=true;summary.textContent=result.selection;resultValue.textContent=formatResult(result);detail.textContent=result.detail;detail.hidden=!result.detail;
+    const heading=document.getElementById('result-title'); heading.focus({preventScroll:true}); if(window.matchMedia('(max-width: 720px)').matches) heading.scrollIntoView({block:'start',behavior:'auto'});
+  });
+  showArea(); form.querySelector('button.calculate').disabled=false; area.addEventListener('keydown',event=>{if(event.key==='Enter'){event.preventDefault();form.querySelector('button.calculate').click();}});
+}
+</script><script>(()=>{'use strict';
+  const frame=document.getElementById('gift-estimate-frame');
+  if(frame){
+    // Only frame dimensions are exchanged, never service, area, price, identity, or form data.
+    window.addEventListener('message',event=>{
+      if(event.source!==frame.contentWindow||event.origin!=='null')return;
+      const m=event.data;
+      if(!m||m.type!=='gift-estimate-height'||!Number.isSafeInteger(m.height)||m.height<200||m.height>10000)return;
+      frame.style.height=m.height+'px';
+    });
+    return;
+  }
+  const content=document.getElementById('estimate-widget-content');
+  if(!content||window.parent===window||!('ResizeObserver' in window))return;
+  let last=0;
+  const publish=()=>{const height=Math.ceil(content.getBoundingClientRect().height)+2;if(height!==last){last=height;window.parent.postMessage({type:'gift-estimate-height',height},'*')}};
+  new ResizeObserver(publish).observe(content);
+  window.addEventListener('load',publish);publish();
+})();
+</script></body></html>
