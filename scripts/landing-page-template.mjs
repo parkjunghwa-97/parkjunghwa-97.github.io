@@ -126,6 +126,19 @@ export function usableFaqEntries(faq) {
   });
 }
 
+// CMS에 이미 저장 가능한 body 필드를 사용하여 상담 H2를 보존합니다.
+function splitLandingBody(text) {
+  const sections = String(text || '').replace(/\r\n/g, '\n').split(/\n{2,}(?=## )/);
+  const intro = sections.shift() || '';
+  const blocks = sections.map(function(section) {
+    const lines = section.split('\n');
+    const heading = lines.shift().slice(3).trim();
+    if (!heading) return paragraphsFromPlainText(lines.join('\n'));
+    return '<section class="landing-section"><h2>' + escapeHtml(heading) + '</h2>' + paragraphsFromPlainText(lines.join('\n')) + '</section>';
+  });
+  return { intro, blocks };
+}
+
 function buildFaqBlock(faqEntries) {
   if (!faqEntries.length) {
     return '';
@@ -246,6 +259,7 @@ export function renderLandingPage(item, ctx) {
   const nav = transformNavForStaticPage(ctx.navHtml);
   const footer = transformFooterForStaticPage(ctx.footerHtml);
 
+  const landingBody = splitLandingBody(item.body);
   const body = [
     '<header>' + nav + '</header>',
     buildBreadcrumbHtml(item, canonicalUrl),
@@ -254,9 +268,10 @@ export function renderLandingPage(item, ctx) {
     '<h1>' + escapeHtml(item.h1 || item.seoTitle) + '</h1>',
     buildImageBlock('landing-hero-image', item.heroImage, item.heroImageAlt, domain),
     '</section>',
-    '<section class="landing-section">' + paragraphsFromPlainText(item.body) + '</section>',
+    '<section class="landing-section">' + paragraphsFromPlainText(landingBody.intro) + '</section>',
     buildBeforeAfterBlock(item, domain),
     item.priceBasis ? '<section class="landing-section"><h2>비용 결정 기준</h2>' + paragraphsFromPlainText(item.priceBasis) + '</section>' : '',
+    landingBody.blocks.join('\n'),
     item.process ? '<section class="landing-section"><h2>작업 과정</h2>' + paragraphsFromPlainText(item.process) + '</section>' : '',
     buildSupportInfoBlock(item, telLink),
     buildFaqBlock(faqEntries),
