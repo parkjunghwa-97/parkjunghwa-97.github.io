@@ -40,7 +40,7 @@
       inset:0;
       background:
         linear-gradient(rgba(15,23,42,.35),rgba(15,23,42,.35)),
-        url('../hero.jpg') center center/cover no-repeat;
+        url('../hero.webp') center center/cover no-repeat;
       transform:scale(1.12);
       animation:none;
       z-index:0;
