@@ -33,7 +33,7 @@
    if(legacy)return legacy;
    const css=document.createElement('link');
    css.rel='stylesheet';css.href='/css/style.css';
-   const js=document.createElement('script');js.src='/js/script.js';
+   const js=document.createElement('script');js.src='/js/script.js?v=110';
    legacy=Promise.all([css,js].map(el=>new Promise((ok,fail)=>{el.onload=ok;el.onerror=fail})));
    document.getElementById('brand-layout').before(css);
    document.body.append(js);
