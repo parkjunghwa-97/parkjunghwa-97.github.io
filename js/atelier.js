@@ -46,12 +46,19 @@
    if(name==='home'&&!legacy)return;
    try{
      await loadPanels();
-     if((location.hash.slice(1)||'home')===name)showPage(name,true);
+     if(typeof window.showPage!=='function'||typeof window.handleContactSubmit!=='function')throw new Error('online panels unavailable');
+     if((location.hash.slice(1)||'home')===name)window.showPage(name,true);
+     document.documentElement.classList.add('gift-panels-ready');
+     const send=document.querySelector('.contact-form .submit-btn');
+     if(send&&!document.querySelector('.contact-form')?.matches('[aria-busy="true"]')&&send.textContent.trim()==='견적 문의 남기기')send.disabled=false;
    }catch{
-     const retry=document.createElement('p');
-     retry.setAttribute('role','alert');
-     retry.textContent='화면을 불러오지 못했습니다. 새로고침하거나 카카오톡으로 문의해 주세요.';
-     mast.after(retry);
+     document.documentElement.classList.remove('gift-panels-ready');
+     if(!document.getElementById('panel-retry')){
+       const retry=document.createElement('p');
+       retry.id='panel-retry';retry.setAttribute('role','alert');
+       retry.textContent='온라인 화면을 불러오지 못했습니다. 아래 전화 또는 카카오톡으로 직접 문의하실 수 있습니다.';
+       mast.after(retry);
+     }
    }
  }
  window.addEventListener('hashchange',route);

@@ -10,20 +10,18 @@
 
 ## 주요 서비스
 
-- 화재복구 안내: https://xn--vk1by2k4ygtjy88bcjm.kr/services/restoration/fire-restoration/
-
-- 입주청소
-- 이사청소
-- 거주청소
-- 사무실·상가청소
-- 쓰레기집청소
-- 특수청소
-- 고독사 특수청소
-- 화재청소
-- 침수청소
-- 유품정리
-- 폐기물 처리
-- 비둘기 분변 제거
+- 화재복구: https://xn--vk1by2k4ygtjy88bcjm.kr/services/restoration/fire-restoration/
+- 침수복구: https://xn--vk1by2k4ygtjy88bcjm.kr/services/restoration/flood-restoration/
+- 고독사 특수청소: https://xn--vk1by2k4ygtjy88bcjm.kr/services/special/unattended-death-cleaning/
+- 쓰레기집청소: https://xn--vk1by2k4ygtjy88bcjm.kr/services/special/trash-cleaning/
+- 유품정리: https://xn--vk1by2k4ygtjy88bcjm.kr/services/special/estate-clearing/
+- 준공청소: https://xn--vk1by2k4ygtjy88bcjm.kr/services/commercial/post-construction-cleaning/
+- 입주청소: https://xn--vk1by2k4ygtjy88bcjm.kr/services/residential/move-in-cleaning/
+- 상가청소: https://xn--vk1by2k4ygtjy88bcjm.kr/services/commercial/store-cleaning/
+- 이사청소: https://xn--vk1by2k4ygtjy88bcjm.kr/services/residential/moving-cleaning/
+- 거주청소: https://xn--vk1by2k4ygtjy88bcjm.kr/services/residential/residential-cleaning/
+- 폐기물 처리: https://xn--vk1by2k4ygtjy88bcjm.kr/services/special/waste-removal/
+- 비둘기 분변 제거: https://xn--vk1by2k4ygtjy88bcjm.kr/services/professional/pigeon-control/
 
 ## 상담
 
