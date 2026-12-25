@@ -185,43 +185,50 @@
       return input;
     }
 
-    function cleanContactFieldValue(value, maxLen){
-      if(typeof value !== 'string'){ return ''; }
-      var v = value.replace(/[\u0000-\u001f\u007f]/g, ' ').trim();
-      if(v.length > maxLen){ v = v.slice(0, maxLen); }
-      return v;
+    var CONTACT_TRAFFIC_CHANNELS = {
+      naver: '네이버', instagram: '인스타그램', daangn: '당근', karrot: '당근', kakao: '카카오',
+      google: '구글', youtube: '유튜브', facebook: '페이스북', threads: '스레드', tiktok: '틱톡'
+    };
+
+    function trafficChannelFromHost(host){
+      if(!host){ return ''; }
+      var h = String(host).toLowerCase();
+      var keys = ['naver', 'instagram', 'daangn', 'karrot', 'kakao', 'google', 'youtube', 'facebook', 'threads', 'tiktok'];
+      for(var i=0;i<keys.length;i++){
+        if(h.indexOf(keys[i]) !== -1){ return CONTACT_TRAFFIC_CHANNELS[keys[i]]; }
+      }
+      return '';
     }
 
-    function contactReferrerPath(){
+    function contactTrafficChannel(){
+      var consent = null;
+      try{ consent = document.querySelector ? document.querySelector('input[name="trafficConsent"]') : null; }catch(err){ consent = null; }
+      if(!consent || !consent.checked){ return ''; }
+      var channel = '';
       try{
-        if(!document.referrer){ return ''; }
-        var u = new URL(document.referrer);
-        if(u.origin === window.location.origin){ return cleanContactFieldValue(u.pathname, 200); }
-        return cleanContactFieldValue(u.host + u.pathname, 200);
-      }catch(err){ return ''; }
+        var params = new URLSearchParams(window.location.search);
+        channel = trafficChannelFromHost(params.get('utm_source') || '');
+      }catch(err){ channel = ''; }
+      if(!channel){
+        try{
+          if(document.referrer){
+            var u = new URL(document.referrer);
+            if(u.origin !== window.location.origin){ channel = trafficChannelFromHost(u.host); }
+          }
+        }catch(err){ channel = ''; }
+      }
+      return channel;
     }
 
     function ensureContactTrafficFields(form){
-      var params = null;
-      try{ params = new URLSearchParams(window.location.search); }catch(err){ params = null; }
-      var values = {
-        utm_source: params ? cleanContactFieldValue(params.get('utm_source') || '', 120) : '',
-        utm_medium: params ? cleanContactFieldValue(params.get('utm_medium') || '', 120) : '',
-        utm_campaign: params ? cleanContactFieldValue(params.get('utm_campaign') || '', 120) : '',
-        referrer: contactReferrerPath()
-      };
-      var names = ['utm_source', 'utm_medium', 'utm_campaign', 'referrer'];
-      for(var i=0;i<names.length;i++){
-        var name = names[i];
-        var input = form.querySelector('input[name="' + name + '"]');
-        if(!input){
-          input = document.createElement('input');
-          input.type = 'hidden';
-          input.name = name;
-          form.appendChild(input);
-        }
-        input.value = values[name];
+      var input = form.querySelector('input[name="trafficChannel"]');
+      if(!input){
+        input = document.createElement('input');
+        input.type = 'hidden';
+        input.name = 'trafficChannel';
+        form.appendChild(input);
       }
+      input.value = contactTrafficChannel();
     }
 
     function showContactError(message){
