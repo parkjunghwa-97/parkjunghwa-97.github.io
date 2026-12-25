@@ -185,17 +185,53 @@
       return input;
     }
 
-    var CONTACT_TRAFFIC_CHANNELS = {
-      naver: '네이버', instagram: '인스타그램', daangn: '당근', karrot: '당근', kakao: '카카오',
-      google: '구글', youtube: '유튜브', facebook: '페이스북', threads: '스레드', tiktok: '틱톡'
+    // 유입 채널 판정: 정확한 토큰(허용 목록)과 공식 도메인만 인정한다. 부분 문자열 매칭 금지(예: notnaver → 매칭 안 함).
+    var CONTACT_TRAFFIC_TOKENS = {
+      naver: '네이버', naverblog: '네이버', blognaver: '네이버', nblog: '네이버', nv: '네이버',
+      instagram: '인스타그램', insta: '인스타그램', ig: '인스타그램', igram: '인스타그램',
+      daangn: '당근', karrot: '당근', karrotmarket: '당근', danggn: '당근',
+      kakao: '카카오', kakaotalk: '카카오', kakaoch: '카카오', kakaochan: '카카오', pfkakao: '카카오',
+      google: '구글', googleads: '구글', googlesearch: '구글', adwords: '구글', gsearch: '구글',
+      youtube: '유튜브', yt: '유튜브', youtu: '유튜브',
+      facebook: '페이스북', fb: '페이스북', meta: '페이스북',
+      threads: '스레드', threadsnet: '스레드',
+      tiktok: '틱톡', tt: '틱톡', tiktokads: '틱톡'
     };
+
+    var CONTACT_TRAFFIC_DOMAINS = [
+      ['naver.com', '네이버'], ['naver.me', '네이버'], ['naver.net', '네이버'], ['naver.kr', '네이버'],
+      ['instagram.com', '인스타그램'], ['instagr.am', '인스타그램'],
+      ['daangn.com', '당근'], ['karrotmarket.com', '당근'], ['karrot.com', '당근'],
+      ['kakao.com', '카카오'], ['kakaocorp.com', '카카오'], ['kakaotalk.com', '카카오'],
+      ['google.com', '구글'], ['google.co.kr', '구글'], ['googleadservices.com', '구글'], ['googleusercontent.com', '구글'],
+      ['youtube.com', '유튜브'], ['youtu.be', '유튜브'],
+      ['facebook.com', '페이스북'], ['fb.com', '페이스북'], ['fb.me', '페이스북'],
+      ['threads.net', '스레드'], ['threads.com', '스레드'],
+      ['tiktok.com', '틱톡']
+    ];
+
+    function trafficChannelFromToken(value){
+      if(!value){ return ''; }
+      var raw = String(value).toLowerCase().trim();
+      if(!raw || raw.length > 64){ return ''; }
+      // 구분자로 나눈 토큰 단위로만 본다. "notnaver" 는 토큰이 "notnaver" 라 매칭되지 않는다.
+      var parts = raw.split(/[^a-z0-9]+/);
+      for(var i=0;i<parts.length;i++){
+        var t = parts[i];
+        if(t && Object.prototype.hasOwnProperty.call(CONTACT_TRAFFIC_TOKENS, t)){
+          return CONTACT_TRAFFIC_TOKENS[t];
+        }
+      }
+      return '';
+    }
 
     function trafficChannelFromHost(host){
       if(!host){ return ''; }
-      var h = String(host).toLowerCase();
-      var keys = ['naver', 'instagram', 'daangn', 'karrot', 'kakao', 'google', 'youtube', 'facebook', 'threads', 'tiktok'];
-      for(var i=0;i<keys.length;i++){
-        if(h.indexOf(keys[i]) !== -1){ return CONTACT_TRAFFIC_CHANNELS[keys[i]]; }
+      var h = String(host).toLowerCase().replace(/\.$/, '');
+      if(!h || h.length > 200){ return ''; }
+      for(var i=0;i<CONTACT_TRAFFIC_DOMAINS.length;i++){
+        var d = CONTACT_TRAFFIC_DOMAINS[i][0];
+        if(h === d || h.slice(-(d.length + 1)) === '.' + d){ return CONTACT_TRAFFIC_DOMAINS[i][1]; }
       }
       return '';
     }
@@ -204,7 +240,7 @@
       var channel = '';
       try{
         var params = new URLSearchParams(window.location.search);
-        channel = trafficChannelFromHost(params.get('utm_source') || '');
+        channel = trafficChannelFromToken(params.get('utm_source') || '');
       }catch(err){ channel = ''; }
       if(!channel){
         try{
