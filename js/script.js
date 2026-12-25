@@ -185,6 +185,45 @@
       return input;
     }
 
+    function cleanContactFieldValue(value, maxLen){
+      if(typeof value !== 'string'){ return ''; }
+      var v = value.replace(/[\u0000-\u001f\u007f]/g, ' ').trim();
+      if(v.length > maxLen){ v = v.slice(0, maxLen); }
+      return v;
+    }
+
+    function contactReferrerPath(){
+      try{
+        if(!document.referrer){ return ''; }
+        var u = new URL(document.referrer);
+        if(u.origin === window.location.origin){ return cleanContactFieldValue(u.pathname, 200); }
+        return cleanContactFieldValue(u.host + u.pathname, 200);
+      }catch(err){ return ''; }
+    }
+
+    function ensureContactTrafficFields(form){
+      var params = null;
+      try{ params = new URLSearchParams(window.location.search); }catch(err){ params = null; }
+      var values = {
+        utm_source: params ? cleanContactFieldValue(params.get('utm_source') || '', 120) : '',
+        utm_medium: params ? cleanContactFieldValue(params.get('utm_medium') || '', 120) : '',
+        utm_campaign: params ? cleanContactFieldValue(params.get('utm_campaign') || '', 120) : '',
+        referrer: contactReferrerPath()
+      };
+      var names = ['utm_source', 'utm_medium', 'utm_campaign', 'referrer'];
+      for(var i=0;i<names.length;i++){
+        var name = names[i];
+        var input = form.querySelector('input[name="' + name + '"]');
+        if(!input){
+          input = document.createElement('input');
+          input.type = 'hidden';
+          input.name = name;
+          form.appendChild(input);
+        }
+        input.value = values[name];
+      }
+    }
+
     function showContactError(message){
       var errorBox = document.getElementById('formError');
       if(!errorBox){
@@ -218,6 +257,7 @@
       var controller = null;
       var timer = null;
       try{ controller = new AbortController(); }catch(err){ controller = null; }
+      ensureContactTrafficFields(form);
       var body = new URLSearchParams();
       var fields = form.querySelectorAll('input[name], select[name], textarea[name]');
       for(var i=0;i<fields.length;i++){
