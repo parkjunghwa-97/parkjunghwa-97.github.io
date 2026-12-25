@@ -1,5 +1,5 @@
 {
-  "cases/index.html": "a103e8d11f1836077bc2ea4f3a24e57e6a7b9b38231038bc4ed463edfcc60650",
+  "cases/index.html": "71f9b35c17d478de4e09112a1d38850f227c3cf4230538cb090b1dc19c70d8f4",
   "cases/bucheon-estate/index.html": "8f0ece14a01cc348f10ec803ab582d00113e834f53c75feb5116f966b0614dd3",
   "cases/bupyeong-duplex/index.html": "551ada259027da5a2d5354d451f0c23ccfa58d584299cfc072835fb3c96e8949",
   "cases/namdong-restaurant/index.html": "fac9a75aeb6ee3ee894e0d83c388a92a3ea5c3a1f19736af5420b961b6c40b86",
@@ -51,5 +51,6 @@
   "areas/bupyeong/lonely-death-cleaning/index.html": "865ebf7e28c4f82584c4e9c4c9378941d458e016fc74c13ddfb8ded9bd962411",
   "areas/incheon/fire-restoration/index.html": "2f3b585d1d159e53d61a14959fb74fe8f9f902f55b99e9c1429c41194b360a90",
   "areas/bupyeong/estate-clearing/index.html": "0ae4a302c28d0be5c5c025b339595709983dd11d32ae8bc444aa23cb7dfcd021",
-  "areas/bupyeong/post-construction/index.html": "9500de156b57bf8ac6daa8468cc8704e7d316545e0bd0a1558966bb36c67aedf"
+  "areas/bupyeong/post-construction/index.html": "9500de156b57bf8ac6daa8468cc8704e7d316545e0bd0a1558966bb36c67aedf",
+  "cases/busan-seogu-officetel-trash-cleaning/index.html": "0292e134d699ffcd962b7bef49317f41e9d39c70c2b63684f41da0c50ba2e8db"
 }
