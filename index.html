@@ -381,7 +381,8 @@ footer.directory-foot{display:block;padding:38px 6% calc(100px + env(safe-area-i
 @media(max-width:660px){#home .restorer{object-position:42% center}#home .statement small{font-size:13px}#home .statement p{font-size:clamp(12px,3.3vw,15px);letter-spacing:-.05em}}
 
 @media(min-width:1001px){#home .restorer{width:62%;object-position:14% center;transform:scale(1.085);transform-origin:47% 24%;mask-image:linear-gradient(90deg,transparent 1%,#000 33%)}}
-</style><script type="application/ld+json">{
+</style><script type="application/ld+json">
+{
   "@context": "https://schema.org",
   "@graph": [
     {
@@ -399,7 +400,7 @@ footer.directory-foot{display:block;padding:38px 6% calc(100px + env(safe-area-i
       "telephone": "+82-10-4122-9207",
       "image": "https://xn--vk1by2k4ygtjy88bcjm.kr/logo.png?v=20260708a",
       "logo": "https://xn--vk1by2k4ygtjy88bcjm.kr/logo.png?v=20260708a",
-      "priceRange": "상담 후 안내",
+      "priceRange": "서비스별 참고 예상 비용 · 상담 후 안내",
       "description": "인천 부평 기프트클린 | 쓰레기집·고독사 특수청소, 화재·침수복구, 준공청소. 작업 범위와 추가 비용 사전 안내.",
       "address": {
         "@type": "PostalAddress",
@@ -419,95 +420,495 @@ footer.directory-foot{display:block;padding:38px 6% calc(100px + env(safe-area-i
       "sameAs": [
         "https://m.blog.naver.com/krcleangod?tab=1",
         "https://www.instagram.com/gift.clean",
-        "https://giftclean.blogspot.com/"
+        "https://giftclean.blogspot.com/",
+        "https://pf.kakao.com/_lxhwGX"
       ],
       "hasOfferCatalog": {
         "@type": "OfferCatalog",
-        "name": "청소 서비스",
+        "name": "서비스별 참고 예상 비용과 상담 안내",
+        "url": "https://xn--vk1by2k4ygtjy88bcjm.kr/guide/",
         "itemListElement": [
           {
-            "@type": "Offer",
-            "itemOffered": {
-              "@type": "Service",
-              "name": "특수청소"
-            }
+            "@type": "OfferCatalog",
+            "name": "주거·사업장",
+            "itemListElement": [
+              {
+                "@type": "Offer",
+                "url": "https://xn--vk1by2k4ygtjy88bcjm.kr/guide/",
+                "itemOffered": {
+                  "@type": "Service",
+                  "name": "입주·이사청소",
+                  "serviceType": "입주·이사청소",
+                  "url": "https://xn--vk1by2k4ygtjy88bcjm.kr/services/residential/",
+                  "provider": {
+                    "@id": "https://xn--vk1by2k4ygtjy88bcjm.kr/#business"
+                  },
+                  "description": "평당 15,000원 · 최소 시작가 300,000원. 부가세 포함 · 추가 작업은 사전 안내 및 동의 후 진행"
+                },
+                "description": "참고 예상 비용이며 최종 금액은 현장 조건 확인 후 안내합니다. 부가세 포함 · 추가 작업은 사전 안내 및 동의 후 진행",
+                "priceSpecification": [
+                  {
+                    "@type": "UnitPriceSpecification",
+                    "name": "평당 비용",
+                    "priceCurrency": "KRW",
+                    "valueAddedTaxIncluded": true,
+                    "price": 15000,
+                    "unitText": "평",
+                    "description": "최소 시작가 300,000원 적용"
+                  },
+                  {
+                    "@type": "PriceSpecification",
+                    "name": "최소 시작가",
+                    "priceCurrency": "KRW",
+                    "valueAddedTaxIncluded": true,
+                    "price": 300000,
+                    "description": "실제 평수 계산액이 이 금액 미만일 때 적용"
+                  }
+                ]
+              },
+              {
+                "@type": "Offer",
+                "url": "https://xn--vk1by2k4ygtjy88bcjm.kr/guide/",
+                "itemOffered": {
+                  "@type": "Service",
+                  "name": "준공청소",
+                  "serviceType": "준공청소",
+                  "url": "https://xn--vk1by2k4ygtjy88bcjm.kr/services/commercial/post-construction-cleaning/",
+                  "provider": {
+                    "@id": "https://xn--vk1by2k4ygtjy88bcjm.kr/#business"
+                  },
+                  "description": "평당 15,000~18,000원 · 최소 시작가 350,000원. 부가세 포함 · 추가 작업은 사전 안내 및 동의 후 진행"
+                },
+                "description": "참고 예상 비용이며 최종 금액은 현장 조건 확인 후 안내합니다. 부가세 포함 · 추가 작업은 사전 안내 및 동의 후 진행",
+                "priceSpecification": [
+                  {
+                    "@type": "UnitPriceSpecification",
+                    "name": "평당 비용 범위",
+                    "priceCurrency": "KRW",
+                    "valueAddedTaxIncluded": true,
+                    "minPrice": 15000,
+                    "maxPrice": 18000,
+                    "unitText": "평",
+                    "description": "최소 시작가 350,000원 적용"
+                  },
+                  {
+                    "@type": "PriceSpecification",
+                    "name": "최소 시작가",
+                    "priceCurrency": "KRW",
+                    "valueAddedTaxIncluded": true,
+                    "price": 350000,
+                    "description": "실제 평수 계산액이 이 금액 미만일 때 적용"
+                  }
+                ]
+              },
+              {
+                "@type": "Offer",
+                "url": "https://xn--vk1by2k4ygtjy88bcjm.kr/guide/",
+                "itemOffered": {
+                  "@type": "Service",
+                  "name": "거주청소",
+                  "serviceType": "거주청소",
+                  "url": "https://xn--vk1by2k4ygtjy88bcjm.kr/services/residential/residential-cleaning/",
+                  "provider": {
+                    "@id": "https://xn--vk1by2k4ygtjy88bcjm.kr/#business"
+                  },
+                  "description": "상태·면적에 따라 비용이 크게 달라져요. 사진 없이 1분만 알려 주시면 바로 예상 금액 안내해 드려요. 부가세 포함 · 추가 작업은 사전 안내 및 동의 후 진행"
+                },
+                "description": "상태·면적에 따라 비용이 크게 달라져요. 사진 없이 1분만 알려 주시면 바로 예상 금액 안내해 드려요. 부가세 포함 · 추가 작업은 사전 안내 및 동의 후 진행"
+              },
+              {
+                "@type": "Offer",
+                "url": "https://xn--vk1by2k4ygtjy88bcjm.kr/guide/",
+                "itemOffered": {
+                  "@type": "Service",
+                  "name": "상가·사무실 청소",
+                  "serviceType": "상가·사무실 청소",
+                  "url": "https://xn--vk1by2k4ygtjy88bcjm.kr/services/commercial/",
+                  "provider": {
+                    "@id": "https://xn--vk1by2k4ygtjy88bcjm.kr/#business"
+                  },
+                  "description": "상태·면적에 따라 비용이 크게 달라져요. 사진 없이 1분만 알려 주시면 바로 예상 금액 안내해 드려요. 부가세 포함 · 추가 작업은 사전 안내 및 동의 후 진행"
+                },
+                "description": "상태·면적에 따라 비용이 크게 달라져요. 사진 없이 1분만 알려 주시면 바로 예상 금액 안내해 드려요. 부가세 포함 · 추가 작업은 사전 안내 및 동의 후 진행"
+              }
+            ]
           },
           {
-            "@type": "Offer",
-            "itemOffered": {
-              "@type": "Service",
-              "name": "쓰레기집청소"
-            }
+            "@type": "OfferCatalog",
+            "name": "특수·복구",
+            "itemListElement": [
+              {
+                "@type": "Offer",
+                "url": "https://xn--vk1by2k4ygtjy88bcjm.kr/guide/",
+                "itemOffered": {
+                  "@type": "Service",
+                  "name": "쓰레기집청소",
+                  "serviceType": "쓰레기집청소",
+                  "url": "https://xn--vk1by2k4ygtjy88bcjm.kr/services/special/trash-cleaning/",
+                  "provider": {
+                    "@id": "https://xn--vk1by2k4ygtjy88bcjm.kr/#business"
+                  },
+                  "description": "10평 이하 500,000~1,200,000원 / 10평 초과~20평 미만 1,200,000~1,800,000원 / 20평 이상 1,800,000원~ 현장 협의. 부가세 포함 · 추가 작업은 사전 안내 및 동의 후 진행"
+                },
+                "description": "참고 예상 비용이며 최종 금액은 현장 조건 확인 후 안내합니다. 부가세 포함 · 추가 작업은 사전 안내 및 동의 후 진행",
+                "priceSpecification": [
+                  {
+                    "@type": "PriceSpecification",
+                    "name": "10평 이하",
+                    "priceCurrency": "KRW",
+                    "valueAddedTaxIncluded": true,
+                    "minPrice": 500000,
+                    "maxPrice": 1200000,
+                    "description": "참고 예상 범위"
+                  },
+                  {
+                    "@type": "PriceSpecification",
+                    "name": "10평 초과~20평 미만",
+                    "priceCurrency": "KRW",
+                    "valueAddedTaxIncluded": true,
+                    "minPrice": 1200000,
+                    "maxPrice": 1800000,
+                    "description": "참고 예상 범위"
+                  },
+                  {
+                    "@type": "PriceSpecification",
+                    "name": "20평 이상",
+                    "priceCurrency": "KRW",
+                    "valueAddedTaxIncluded": true,
+                    "minPrice": 1800000,
+                    "description": "참고 시작가이며 최종 금액 현장 협의"
+                  }
+                ]
+              },
+              {
+                "@type": "Offer",
+                "url": "https://xn--vk1by2k4ygtjy88bcjm.kr/guide/",
+                "itemOffered": {
+                  "@type": "Service",
+                  "name": "고독사청소",
+                  "serviceType": "고독사청소",
+                  "url": "https://xn--vk1by2k4ygtjy88bcjm.kr/services/special/unattended-death-cleaning/",
+                  "provider": {
+                    "@id": "https://xn--vk1by2k4ygtjy88bcjm.kr/#business"
+                  },
+                  "description": "10평 이하 1,000,000~1,800,000원 / 10평 초과~20평 미만 1,500,000~2,800,000원 / 20평 이상 2,500,000원~ 현장 협의. 부가세 포함 · 추가 작업은 사전 안내 및 동의 후 진행"
+                },
+                "description": "참고 예상 비용이며 최종 금액은 현장 조건 확인 후 안내합니다. 부가세 포함 · 추가 작업은 사전 안내 및 동의 후 진행",
+                "priceSpecification": [
+                  {
+                    "@type": "PriceSpecification",
+                    "name": "10평 이하",
+                    "priceCurrency": "KRW",
+                    "valueAddedTaxIncluded": true,
+                    "minPrice": 1000000,
+                    "maxPrice": 1800000,
+                    "description": "참고 예상 범위"
+                  },
+                  {
+                    "@type": "PriceSpecification",
+                    "name": "10평 초과~20평 미만",
+                    "priceCurrency": "KRW",
+                    "valueAddedTaxIncluded": true,
+                    "minPrice": 1500000,
+                    "maxPrice": 2800000,
+                    "description": "참고 예상 범위"
+                  },
+                  {
+                    "@type": "PriceSpecification",
+                    "name": "20평 이상",
+                    "priceCurrency": "KRW",
+                    "valueAddedTaxIncluded": true,
+                    "minPrice": 2500000,
+                    "description": "참고 시작가이며 최종 금액 현장 협의"
+                  }
+                ]
+              },
+              {
+                "@type": "Offer",
+                "url": "https://xn--vk1by2k4ygtjy88bcjm.kr/guide/",
+                "itemOffered": {
+                  "@type": "Service",
+                  "name": "화재복구(기본)",
+                  "serviceType": "화재복구(기본)",
+                  "url": "https://xn--vk1by2k4ygtjy88bcjm.kr/services/restoration/fire-restoration/",
+                  "provider": {
+                    "@id": "https://xn--vk1by2k4ygtjy88bcjm.kr/#business"
+                  },
+                  "description": "10평 이하 1,000,000~1,800,000원 / 10평 초과~20평 미만 1,800,000~2,500,000원 / 20평 이상 2,200,000원~ 현장 협의. 부가세 포함 · 추가 작업은 사전 안내 및 동의 후 진행"
+                },
+                "description": "참고 예상 비용이며 최종 금액은 현장 조건 확인 후 안내합니다. 부가세 포함 · 추가 작업은 사전 안내 및 동의 후 진행",
+                "priceSpecification": [
+                  {
+                    "@type": "PriceSpecification",
+                    "name": "10평 이하",
+                    "priceCurrency": "KRW",
+                    "valueAddedTaxIncluded": true,
+                    "minPrice": 1000000,
+                    "maxPrice": 1800000,
+                    "description": "참고 예상 범위"
+                  },
+                  {
+                    "@type": "PriceSpecification",
+                    "name": "10평 초과~20평 미만",
+                    "priceCurrency": "KRW",
+                    "valueAddedTaxIncluded": true,
+                    "minPrice": 1800000,
+                    "maxPrice": 2500000,
+                    "description": "참고 예상 범위"
+                  },
+                  {
+                    "@type": "PriceSpecification",
+                    "name": "20평 이상",
+                    "priceCurrency": "KRW",
+                    "valueAddedTaxIncluded": true,
+                    "minPrice": 2200000,
+                    "description": "참고 시작가이며 최종 금액 현장 협의"
+                  }
+                ]
+              },
+              {
+                "@type": "Offer",
+                "url": "https://xn--vk1by2k4ygtjy88bcjm.kr/guide/",
+                "itemOffered": {
+                  "@type": "Service",
+                  "name": "유품정리",
+                  "serviceType": "유품정리",
+                  "url": "https://xn--vk1by2k4ygtjy88bcjm.kr/services/special/estate-clearing/",
+                  "provider": {
+                    "@id": "https://xn--vk1by2k4ygtjy88bcjm.kr/#business"
+                  },
+                  "description": "10평 이하 500,000~1,200,000원 / 10평 초과~20평 미만 1,000,000~1,800,000원 / 20평 이상 1,800,000원~ 현장 협의. 부가세 포함 · 추가 작업은 사전 안내 및 동의 후 진행"
+                },
+                "description": "참고 예상 비용이며 최종 금액은 현장 조건 확인 후 안내합니다. 부가세 포함 · 추가 작업은 사전 안내 및 동의 후 진행",
+                "priceSpecification": [
+                  {
+                    "@type": "PriceSpecification",
+                    "name": "10평 이하",
+                    "priceCurrency": "KRW",
+                    "valueAddedTaxIncluded": true,
+                    "minPrice": 500000,
+                    "maxPrice": 1200000,
+                    "description": "참고 예상 범위"
+                  },
+                  {
+                    "@type": "PriceSpecification",
+                    "name": "10평 초과~20평 미만",
+                    "priceCurrency": "KRW",
+                    "valueAddedTaxIncluded": true,
+                    "minPrice": 1000000,
+                    "maxPrice": 1800000,
+                    "description": "참고 예상 범위"
+                  },
+                  {
+                    "@type": "PriceSpecification",
+                    "name": "20평 이상",
+                    "priceCurrency": "KRW",
+                    "valueAddedTaxIncluded": true,
+                    "minPrice": 1800000,
+                    "description": "참고 시작가이며 최종 금액 현장 협의"
+                  }
+                ]
+              },
+              {
+                "@type": "Offer",
+                "url": "https://xn--vk1by2k4ygtjy88bcjm.kr/guide/",
+                "itemOffered": {
+                  "@type": "Service",
+                  "name": "침수·수해복구",
+                  "serviceType": "침수·수해복구",
+                  "url": "https://xn--vk1by2k4ygtjy88bcjm.kr/services/restoration/flood-restoration/",
+                  "provider": {
+                    "@id": "https://xn--vk1by2k4ygtjy88bcjm.kr/#business"
+                  },
+                  "description": "상태·면적에 따라 비용이 크게 달라져요. 사진 없이 1분만 알려 주시면 바로 예상 금액 안내해 드려요. 부가세 포함 · 추가 작업은 사전 안내 및 동의 후 진행"
+                },
+                "description": "상태·면적에 따라 비용이 크게 달라져요. 사진 없이 1분만 알려 주시면 바로 예상 금액 안내해 드려요. 부가세 포함 · 추가 작업은 사전 안내 및 동의 후 진행"
+              },
+              {
+                "@type": "Offer",
+                "url": "https://xn--vk1by2k4ygtjy88bcjm.kr/guide/",
+                "itemOffered": {
+                  "@type": "Service",
+                  "name": "곰팡이 제거",
+                  "serviceType": "곰팡이 제거",
+                  "url": "https://xn--vk1by2k4ygtjy88bcjm.kr/services/professional/mold-removal/",
+                  "provider": {
+                    "@id": "https://xn--vk1by2k4ygtjy88bcjm.kr/#business"
+                  },
+                  "description": "상태·면적에 따라 비용이 크게 달라져요. 사진 없이 1분만 알려 주시면 바로 예상 금액 안내해 드려요. 부가세 포함 · 추가 작업은 사전 안내 및 동의 후 진행"
+                },
+                "description": "상태·면적에 따라 비용이 크게 달라져요. 사진 없이 1분만 알려 주시면 바로 예상 금액 안내해 드려요. 부가세 포함 · 추가 작업은 사전 안내 및 동의 후 진행"
+              }
+            ]
           },
           {
-            "@type": "Offer",
-            "itemOffered": {
-              "@type": "Service",
-              "name": "고독사 특수청소"
-            }
+            "@type": "OfferCatalog",
+            "name": "설비·외부",
+            "itemListElement": [
+              {
+                "@type": "Offer",
+                "url": "https://xn--vk1by2k4ygtjy88bcjm.kr/guide/",
+                "itemOffered": {
+                  "@type": "Service",
+                  "name": "에어컨 분해청소",
+                  "serviceType": "에어컨 분해청소",
+                  "url": "https://xn--vk1by2k4ygtjy88bcjm.kr/services/professional/air-conditioner-cleaning/",
+                  "provider": {
+                    "@id": "https://xn--vk1by2k4ygtjy88bcjm.kr/#business"
+                  },
+                  "description": "벽걸이 100,000원 / 스탠드 170,000원 / 시스템 4WAY 180,000~240,000원. 부가세 포함 · 추가 작업은 사전 안내 및 동의 후 진행"
+                },
+                "description": "참고 예상 비용이며 최종 금액은 현장 조건 확인 후 안내합니다. 부가세 포함 · 추가 작업은 사전 안내 및 동의 후 진행",
+                "priceSpecification": [
+                  {
+                    "@type": "PriceSpecification",
+                    "name": "벽걸이",
+                    "priceCurrency": "KRW",
+                    "valueAddedTaxIncluded": true,
+                    "price": 100000
+                  },
+                  {
+                    "@type": "PriceSpecification",
+                    "name": "스탠드",
+                    "priceCurrency": "KRW",
+                    "valueAddedTaxIncluded": true,
+                    "price": 170000
+                  },
+                  {
+                    "@type": "PriceSpecification",
+                    "name": "시스템 4WAY",
+                    "priceCurrency": "KRW",
+                    "valueAddedTaxIncluded": true,
+                    "minPrice": 180000,
+                    "maxPrice": 240000
+                  }
+                ]
+              },
+              {
+                "@type": "Offer",
+                "url": "https://xn--vk1by2k4ygtjy88bcjm.kr/guide/",
+                "itemOffered": {
+                  "@type": "Service",
+                  "name": "주방·후드·덕트",
+                  "serviceType": "주방·후드·덕트",
+                  "url": "https://xn--vk1by2k4ygtjy88bcjm.kr/services/professional/hood-duct-cleaning/",
+                  "provider": {
+                    "@id": "https://xn--vk1by2k4ygtjy88bcjm.kr/#business"
+                  },
+                  "description": "상태·면적에 따라 비용이 크게 달라져요. 사진 없이 1분만 알려 주시면 바로 예상 금액 안내해 드려요. 부가세 포함 · 추가 작업은 사전 안내 및 동의 후 진행"
+                },
+                "description": "상태·면적에 따라 비용이 크게 달라져요. 사진 없이 1분만 알려 주시면 바로 예상 금액 안내해 드려요. 부가세 포함 · 추가 작업은 사전 안내 및 동의 후 진행"
+              },
+              {
+                "@type": "Offer",
+                "url": "https://xn--vk1by2k4ygtjy88bcjm.kr/guide/",
+                "itemOffered": {
+                  "@type": "Service",
+                  "name": "외창·외벽 청소",
+                  "serviceType": "외창·외벽 청소",
+                  "url": "https://xn--vk1by2k4ygtjy88bcjm.kr/services/professional/",
+                  "provider": {
+                    "@id": "https://xn--vk1by2k4ygtjy88bcjm.kr/#business"
+                  },
+                  "description": "상태·면적에 따라 비용이 크게 달라져요. 사진 없이 1분만 알려 주시면 바로 예상 금액 안내해 드려요. 부가세 포함 · 추가 작업은 사전 안내 및 동의 후 진행"
+                },
+                "description": "상태·면적에 따라 비용이 크게 달라져요. 사진 없이 1분만 알려 주시면 바로 예상 금액 안내해 드려요. 부가세 포함 · 추가 작업은 사전 안내 및 동의 후 진행"
+              },
+              {
+                "@type": "Offer",
+                "url": "https://xn--vk1by2k4ygtjy88bcjm.kr/guide/",
+                "itemOffered": {
+                  "@type": "Service",
+                  "name": "도장·방수(보조)",
+                  "serviceType": "도장·방수(보조)",
+                  "url": "https://xn--vk1by2k4ygtjy88bcjm.kr/services/professional/",
+                  "provider": {
+                    "@id": "https://xn--vk1by2k4ygtjy88bcjm.kr/#business"
+                  },
+                  "description": "특수청소·공간복구의 보조 서비스로 별도 상담합니다. 상태·면적에 따라 비용이 크게 달라져요. 사진 없이 1분만 알려 주시면 바로 예상 금액 안내해 드려요. 부가세 포함 · 추가 작업은 사전 안내 및 동의 후 진행"
+                },
+                "description": "상태·면적에 따라 비용이 크게 달라져요. 사진 없이 1분만 알려 주시면 바로 예상 금액 안내해 드려요. 부가세 포함 · 추가 작업은 사전 안내 및 동의 후 진행"
+              }
+            ]
           },
           {
-            "@type": "Offer",
-            "itemOffered": {
-              "@type": "Service",
-              "name": "유품정리"
-            }
-          },
-          {
-            "@type": "Offer",
-            "itemOffered": {
-              "@type": "Service",
-              "name": "화재청소"
-            }
-          },
-          {
-            "@type": "Offer",
-            "itemOffered": {
-              "@type": "Service",
-              "name": "침수청소"
-            }
-          },
-          {
-            "@type": "Offer",
-            "itemOffered": {
-              "@type": "Service",
-              "name": "비둘기 분변 제거"
-            }
-          },
-          {
-            "@type": "Offer",
-            "itemOffered": {
-              "@type": "Service",
-              "name": "폐기물 처리"
-            }
-          },
-          {
-            "@type": "Offer",
-            "itemOffered": {
-              "@type": "Service",
-              "name": "입주청소"
-            }
-          },
-          {
-            "@type": "Offer",
-            "itemOffered": {
-              "@type": "Service",
-              "name": "이사청소"
-            }
-          },
-          {
-            "@type": "Offer",
-            "itemOffered": {
-              "@type": "Service",
-              "name": "거주청소"
-            }
-          },
-          {
-            "@type": "Offer",
-            "itemOffered": {
-              "@type": "Service",
-              "name": "상가·식당·사무실 청소"
-            }
+            "@type": "OfferCatalog",
+            "name": "추가·별도 협의 및 기타 서비스",
+            "itemListElement": [
+              {
+                "@type": "Offer",
+                "url": "https://xn--vk1by2k4ygtjy88bcjm.kr/guide/",
+                "itemOffered": {
+                  "@type": "Service",
+                  "name": "폐기물 처리",
+                  "serviceType": "폐기물 처리",
+                  "url": "https://xn--vk1by2k4ygtjy88bcjm.kr/services/special/waste-removal/",
+                  "provider": {
+                    "@id": "https://xn--vk1by2k4ygtjy88bcjm.kr/#business"
+                  },
+                  "description": "1톤 한 차 450,000~550,000원. 필요 여부와 처리 조건 확인 후 별도 협의. 부가세 포함 · 추가 작업은 사전 안내 및 동의 후 진행"
+                },
+                "description": "참고 예상 비용이며 최종 금액은 현장 조건 확인 후 안내합니다. 부가세 포함 · 추가 작업은 사전 안내 및 동의 후 진행",
+                "priceSpecification": [
+                  {
+                    "@type": "PriceSpecification",
+                    "name": "1톤 한 차",
+                    "priceCurrency": "KRW",
+                    "valueAddedTaxIncluded": true,
+                    "minPrice": 450000,
+                    "maxPrice": 550000,
+                    "description": "별도 협의"
+                  }
+                ]
+              },
+              {
+                "@type": "Offer",
+                "url": "https://xn--vk1by2k4ygtjy88bcjm.kr/guide/",
+                "itemOffered": {
+                  "@type": "Service",
+                  "name": "사다리차",
+                  "serviceType": "사다리차",
+                  "url": "https://xn--vk1by2k4ygtjy88bcjm.kr/guide/",
+                  "provider": {
+                    "@id": "https://xn--vk1by2k4ygtjy88bcjm.kr/#business"
+                  },
+                  "description": "기본 350,000원 · 추가 시간당 50,000원. 필요 여부 확인 후 별도 협의. 부가세 포함 · 추가 작업은 사전 안내 및 동의 후 진행"
+                },
+                "description": "참고 예상 비용이며 최종 금액은 현장 조건 확인 후 안내합니다. 부가세 포함 · 추가 작업은 사전 안내 및 동의 후 진행",
+                "priceSpecification": [
+                  {
+                    "@type": "PriceSpecification",
+                    "name": "기본",
+                    "priceCurrency": "KRW",
+                    "valueAddedTaxIncluded": true,
+                    "price": 350000
+                  },
+                  {
+                    "@type": "UnitPriceSpecification",
+                    "name": "추가 시간당",
+                    "priceCurrency": "KRW",
+                    "valueAddedTaxIncluded": true,
+                    "price": 50000,
+                    "unitText": "시간"
+                  }
+                ]
+              },
+              {
+                "@type": "Offer",
+                "url": "https://xn--vk1by2k4ygtjy88bcjm.kr/guide/",
+                "itemOffered": {
+                  "@type": "Service",
+                  "name": "비둘기 분변 제거",
+                  "serviceType": "비둘기 분변 제거",
+                  "url": "https://xn--vk1by2k4ygtjy88bcjm.kr/services/professional/pigeon-control/",
+                  "provider": {
+                    "@id": "https://xn--vk1by2k4ygtjy88bcjm.kr/#business"
+                  },
+                  "description": "안전하게 접근할 수 있는 범위의 분변 제거와 오염 표면 청소를 상담합니다."
+                },
+                "description": "상태·면적에 따라 비용이 크게 달라져요. 사진 없이 1분만 알려 주시면 바로 예상 금액 안내해 드려요. 부가세 포함 · 추가 작업은 사전 안내 및 동의 후 진행"
+              }
+            ]
           }
         ]
       }
@@ -548,15 +949,15 @@ footer.directory-foot{display:block;padding:38px 6% calc(100px + env(safe-area-i
           "name": "비둘기 분변 제거는 어떻게 상담하나요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "베란다나 실외기 주변의 분변이 쌓인 위치와 범위를 알려주세요. 안전한 실내에서 찍은 사진으로 접근 가능 여부를 확인합니다. 유입 차단 시공은 제공하지 않습니다."
+            "text": "베란다나 실외기 주변의 분변이 쌓인 위치와 범위를 알려주세요. 안전한 실내에서 찍은 사진으로 접근 가능 여부를 확인합니다. 분변 제거와 오염 표면 청소 범위만 안내합니다."
           }
         },
         {
           "@type": "Question",
-          "name": "사진만 보내도 견적 가능한가요?",
+          "name": "사진이나 실명·상세주소 없이 첫 상담이 가능한가요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "네, 가능합니다. 문의를 남겨주시면 현장 상태를 확인해 예상 견적을 안내드리며, 상담 과정에서 필요한 경우 사진이나 영상으로 추가 확인을 안내드릴 수 있습니다. 다만 확인되지 않은 오염이나 추가 작업이 있는 경우 현장에서 금액이 변동될 수 있습니다."
+            "text": "사진이나 실명·상세주소를 먼저 보내지 않으셔도 상담 가능합니다. 지역과 대략적인 평수, 현장 상태만 알려주세요. 비대면 작업 및 작업 전후 사진 전달이 필요한 경우 사전 협의합니다. 카카오톡 또는 전화로 먼저 상담할 수 있으며, 온라인 견적 접수는 성함과 연락처가 필요합니다."
           }
         },
         {
@@ -572,7 +973,7 @@ footer.directory-foot{display:block;padding:38px 6% calc(100px + env(safe-area-i
           "name": "비용은 어떻게 정해지나요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "비용은 평수보다 현장 상태에 따라 달라지는 경우가 많습니다. 오염도, 폐기물 양, 악취, 작업 범위, 투입 인원, 장비 사용 여부를 확인한 뒤 견적을 안내드립니다. 문의를 남겨주시면 현장 상태에 맞춰 예상 비용을 먼저 안내드릴 수 있습니다."
+            "text": "예상 비용 계산기에서 14개 서비스를 선택할 수 있습니다. 확정 기준이 있는 서비스는 평수·기종에 따라 참고 금액을 안내하고, 거주청소·상가·사무실 청소·침수·수해복구·곰팡이 제거·주방·후드·덕트·외창·외벽 청소·도장·방수(보조)는 금액 대신 상담을 안내합니다. 상태·면적에 따라 비용이 크게 달라져요. 사진 없이 1분만 알려 주시면 바로 예상 금액 안내해 드려요. 부가세 포함 · 추가 작업은 사전 안내 및 동의 후 진행"
           }
         },
         {
@@ -580,7 +981,7 @@ footer.directory-foot{display:block;padding:38px 6% calc(100px + env(safe-area-i
           "name": "폐기물 처리는 포함되나요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "현장 상태와 폐기물 양에 따라 포함 여부가 달라집니다. 생활폐기물, 대형폐기물, 음식물, 오염 물품 등은 처리 방식이 다를 수 있어 상담 시 먼저 확인합니다. 폐기물 처리 비용이 별도로 발생하는 경우 작업 전 안내드립니다."
+            "text": "현장 상태와 폐기물 양에 따라 포함 여부가 달라집니다. 생활폐기물, 대형폐기물, 음식물, 오염 물품 등은 처리 방식이 다를 수 있어 상담 시 먼저 확인합니다. 폐기물 처리 비용이 별도로 발생하는 경우 작업 전 안내드립니다. 별도 협의 기준은 폐기물 처리 1톤 한 차 450,000~550,000원, 사다리차 기본 350,000원·추가 시간당 50,000원입니다. 부가세 포함 · 추가 작업은 사전 안내 및 동의 후 진행"
           }
         },
         {
@@ -606,11 +1007,36 @@ footer.directory-foot{display:block;padding:38px 6% calc(100px + env(safe-area-i
             "@type": "Answer",
             "text": "작업 완료 후 3일 이내 접수 가능합니다. 접수 내용을 확인한 뒤 작업 범위 내 미흡한 부분인지 안내드리며, 필요한 경우 사진이나 영상으로 추가 확인을 요청드릴 수 있습니다. 작업 완료 후 새로 발생한 오염이나 사용 중 발생한 오염은 A/S 대상에서 제외될 수 있습니다."
           }
+        },
+        {
+          "@type": "Question",
+          "name": "입주·이사청소와 준공청소 예상 비용은 얼마인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "입주·이사청소는 평당 15,000원·최소 시작가 300,000원, 준공청소는 평당 15,000~18,000원·최소 시작가 350,000원입니다. 실제 면적과 오염 상태 등에 따라 달라질 수 있습니다. 부가세 포함 · 추가 작업은 사전 안내 및 동의 후 진행"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "쓰레기집·고독사·화재복구·유품정리 예상 비용은 얼마인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "쓰레기집청소: 10평 이하 500,000~1,200,000원 / 10평 초과~20평 미만 1,200,000~1,800,000원 / 20평 이상 1,800,000원~ 현장 협의. 고독사청소: 10평 이하 1,000,000~1,800,000원 / 10평 초과~20평 미만 1,500,000~2,800,000원 / 20평 이상 2,500,000원~ 현장 협의. 화재복구(기본): 10평 이하 1,000,000~1,800,000원 / 10평 초과~20평 미만 1,800,000~2,500,000원 / 20평 이상 2,200,000원~ 현장 협의. 유품정리: 10평 이하 500,000~1,200,000원 / 10평 초과~20평 미만 1,000,000~1,800,000원 / 20평 이상 1,800,000원~ 현장 협의. 모두 참고 예상 범위입니다. 부가세 포함 · 추가 작업은 사전 안내 및 동의 후 진행"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "에어컨 분해청소 예상 비용은 얼마인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "벽걸이 100,000원 / 스탠드 170,000원 / 시스템 4WAY 180,000~240,000원입니다. 기종과 현장 조건에 따라 최종 비용은 상담으로 확인합니다. 부가세 포함 · 추가 작업은 사전 안내 및 동의 후 진행"
+          }
         }
       ]
     }
   ]
-}</script>
+}
+</script>
 <style>.logbook{color:#021e42;background:#fffaf2;padding:clamp(28px,5vw,84px) 6%;word-break:keep-all;overflow-wrap:anywhere}.logbook h2{font-size:clamp(23px,2.3vw,38px);margin:0 0 20px}.logbook a{display:block;color:#021e42;text-decoration:none;padding:18px 0;border-top:1px solid #d7cbb7;line-height:1.55}.logbook a:hover strong{text-decoration:underline}.logbook small,.logbook span,.logbook strong{display:block}.logbook small{font-size:13px;color:#685637}.logbook strong{font-size:clamp(17px,1.4vw,22px);font-weight:600;margin:6px 0}.logbook span{color:#374151;font-size:15px}.entries,.reports{display:grid;gap:0 4%;grid-template-columns:1fr 1fr}.reports{grid-template-columns:repeat(3,1fr);margin-bottom:35px}@media(max-width:740px){.entries,.reports{display:block}}</style><style>
 #home .restorer{object-position:85% center;transform:none;filter:none;width:68%;mask-image:linear-gradient(90deg,transparent,#000 26%)}
 #home .cover{position:relative}
@@ -1054,214 +1480,7 @@ html.gift-panels-ready .contact-backup{display:none!important}
 <section id="home" class="page active">
  <div class="paper"><div class="cover"><div><small>인천 부평 본사 · 전국 출장 가능</small><h1>특수청소·공간복구<br>전문기업 기프트클린</h1></div><div><p>깨끗한 공간, 새로운 시작을 선물합니다.</p><p>쓰레기집·고독사청소 · 화재·침수복구 · 준공청소</p><nav class="fast" aria-label="주요 작업 바로가기"><a href="/services/residential/move-in-cleaning/">입주청소</a><a href="/services/commercial/post-construction-cleaning/">준공청소</a><a href="/services/special/trash-cleaning/">쓰레기집청소</a><a href="/services/restoration/fire-restoration/">화재복구 ↗</a></nav><div class="talk" aria-label="상담 방법"><a href="/#contact">견적 상담</a><a href="https://pf.kakao.com/_lxhwGX" data-setting-href="contact.kakaoUrl">카카오톡 상담</a><a href="tel:010-4122-9207" data-setting-href="contact.telLink">전화 상담</a></div></div><p class="direct">대표 직접 관리 · 직영 전문팀 운영<br>사진 없이도 상담 가능합니다.<br>추가 작업은 비용 사전 안내 및 고객 동의 후 진행합니다.</p></div><figure class="illustration"><img src="/images/reference/hero.webp" fetchpriority="high" width="1450" height="816" alt="바닥과 창문을 청소하는 모습 · AI 참고 이미지"><small>AI 참고 이미지</small></figure><nav aria-label="서비스 바로가기" class="five"><a href="/services/residential/"><b>주거청소</b><span>입주 · 이사 · 거주</span><i aria-hidden="true">↗</i></a><a href="/services/commercial/"><b>사업장청소</b><span>준공 · 사무실 · 상가</span><i aria-hidden="true">↗</i></a><a href="/services/special/"><b>특수청소</b><span>쓰레기집 · 고독사 · 유품정리</span><i aria-hidden="true">↗</i></a><a href="/services/restoration/"><b>공간복구</b><span>화재 · 침수 · 누수</span><i aria-hidden="true">↗</i></a><a href="/services/professional/"><b>전문청소</b><span>후드 · 외창 · 곰팡이</span><i aria-hidden="true">↗</i></a></nav></div>
 <div class="facts"><a href="/#about">현장 경력 <b>10년</b></a><a href="/#about"><b>여성기업</b> 확인업체</a><a href="/#about"><b>2026 지역브랜드 대상</b>　부평구 우수청소업체 선정 ↗<small>라이프서비스부문 · 베스트타임즈언론사 주관</small></a></div>
-<section class="catalog"><div class="lead"><small>서비스 안내</small><h2>작업별 안내</h2><p>작업을 선택하면 범위와 추가 비용 조건을 확인할 수 있습니다. 도장·방수는 별도 상담 서비스입니다.</p><small class="ref">서비스 사진은 AI 참고 이미지입니다.</small></div><div class="directory"><article><img loading="lazy" src="/images/reference/special-small.webp" alt="보호복을 착용하고 물품을 분류하는 모습 · AI 참고 이미지"><a href="/services/special/"><h3><small>01</small>특수청소</h3><span class="more">자세히 보기 ↗</span></a><div><a href="/services/special/trash-cleaning/">쓰레기집청소</a><a href="/services/special/unattended-death-cleaning/">고독사청소</a><a href="/services/special/incident-cleaning/">사고현장청소</a></div></article><article><img loading="lazy" src="/images/reference/restoration-small.webp" alt="물이 고인 실내에서 흡수 장비를 사용하는 모습 · AI 참고 이미지"><a href="/services/restoration/"><h3><small>02</small>공간복구</h3><span class="more">자세히 보기 ↗</span></a><div><a href="/services/restoration/fire-restoration/">화재복구</a><a href="/services/restoration/flood-restoration/">침수복구</a><a href="/services/restoration/leak-cleanup/">누수피해청소</a></div></article><article><img loading="lazy" src="/images/reference/residential-small.webp" alt="거실 창문을 닦는 모습 · AI 참고 이미지"><a href="/services/residential/"><h3><small>03</small>주거청소</h3><span class="more">자세히 보기 ↗</span></a><div><a href="/services/residential/move-in-cleaning/">입주청소</a><a href="/services/residential/moving-cleaning/">이사청소</a><a href="/services/residential/residential-cleaning/">거주청소</a></div></article><article><img loading="lazy" src="/images/reference/commercial-small.webp" alt="넓은 로비에서 바닥 세척기를 운전하는 모습 · AI 참고 이미지"><a href="/services/commercial/"><h3><small>04</small>사업장청소</h3><span class="more">자세히 보기 ↗</span></a><div><a href="/services/commercial/post-construction-cleaning/">준공청소</a><a href="/services/commercial/post-renovation-cleaning/">인테리어후청소</a><a href="/services/commercial/store-cleaning/">상가청소</a></div></article><article><img loading="lazy" src="/images/reference/professional-small.webp" alt="주방 후드 필터를 세척하는 모습 · AI 참고 이미지"><a href="/services/professional/"><h3><small>05</small>전문청소</h3><span class="more">자세히 보기 ↗</span></a><div><a href="/services/professional/painting/">도장</a><a href="/services/professional/waterproofing/">방수</a><a href="/services/professional/window-cleaning/">유리창·외창청소</a><a href="/services/professional/hood-duct-cleaning/">후드·덕트청소</a></div></article></div></section><div class="no-photo">사진이 없어도 지역·평수·공간 상태로 상담할 수 있습니다. <a href="/guide/">비용 기준 보기 →</a></div><section class="terms-band"><h2>견적은 어떻게 정해지나요?</h2><p>면적과 오염 정도, 폐기물의 양, 추가 장비가 필요한지에 따라 달라집니다.<br>작업 전 범위와 예상 비용을 확인하세요.</p><a href="/guide/">분야별 비용 안내 →</a><a href="/#contact">견적 상담 ↗</a></section><section class="logbook"><h2>현장 기록</h2><div class="reports"><a href="/cases/namdong-restaurant/"><small>준공청소</small><strong>인천 남동구 식당 준공청소 ↗</strong><span>공사 직후, 개점 전 청소는 언제 잡을까요?</span></a><a href="/cases/parking-garage-soot/"><small>화재복구</small><strong>주차장 화재 그을음 청소 ↗</strong><span>벽면의 그을음과 오염 상태를 확인한 작업 기록입니다.</span></a><a href="/cases/wonmi-trash-cleaning/"><small>쓰레기집청소</small><strong>부천 원미구 쓰레기집청소 ↗</strong><span>생활폐기물 반출과 주방 오염 복구 작업 기록입니다.</span></a></div><h2>공식 블로그 최신 글</h2><div class="entries"><!--posts--><a href="https://blog.naver.com/krcleangod/224527027702" rel="noopener noreferrer"><small>네이버 블로그　<time datetime="2026-12-22">2026-12-22</time></small><strong>인천 준공청소 부평구에 위치한 상가청소!</strong><span>인천 준공청소는 공사가 끝난 뒤 오픈 전에 꼭 필요한 과정이에요.</span></a><a href="https://giftclean.blogspot.com/2026/12/bucheon-estate-cleaning-before-after-case.html" rel="noopener noreferrer"><small>구글 블로그　<time datetime="2026-12-16">2026-12-16</time></small><strong>부천 유품정리 실제 전후 사례 | 장롱 분해·가정폐기물 반출부터 원상복구 청소까지 | 기프트클린</strong><span>유족이 현장에 함께 계시지 않아도 유품정리를 진행할 수 있습니다.</span></a><a href="https://blog.naver.com/krcleangod/224526822927" rel="noopener noreferrer"><small>네이버 블로그　<time datetime="2026-12-22">2026-12-22</time></small><strong>부평 유품정리 비용은 왜 사진으로 먼저 확인할까요? 견적 기준과 진행 절차 | 기프트클린</strong><span>유품정리는 평수만으로 비용이 정해지지 않습니다.</span></a><a href="https://giftclean.blogspot.com/2026/12/korea-hoarding-house-cleaning-before-after-case.html" rel="noopener noreferrer"><small>구글 블로그　<time datetime="2026-12-16">2026-12-16</time></small><strong>인천 미추홀구 쓰레기집 특수청소 실제 전후 사례 | 비밀보장·비대면 폐기물 정리부터 살균까지 | 기프트클린</strong><span>이웃에게 알려지지 않도록 내용이 보이지 않는 마대로 폐기물을 담아 반출하고, 고객님이 집에 없어도 사진과 통화로 소통하는 비대면 진행이 가능합니다.</span></a><!--/posts--></div><a href="/cases/">현장 기록 전체 보기 →</a></section><section class="customer-reviews" aria-labelledby="customer-reviews-title"><h2 id="customer-reviews-title">고객이 직접 남긴 후기</h2><p>숨고와 네이버 플레이스에 게시된 실제 서비스 이용 후기의 일부를 소개합니다.</p><div class="review-grid"><article class="review-card"><h3>쓰레기집·특수청소</h3><blockquote>“버릴 물품 처리랑 마무리 정돈까지 신경 써서 해주셔서 큰 시름 덜었습니다.”</blockquote><small>네이버 플레이스 · 영수증 인증</small><nav aria-label="쓰레기집·특수청소 후기 및 서비스"><a href="https://pcmap.place.naver.com/place/2076775485/review/visitor" target="_blank" rel="noopener noreferrer">플레이스 후기 목록 ↗</a><a href="/services/special/trash-cleaning/">서비스 안내 →</a></nav></article><article class="review-card"><h3>부평 사무실 준공청소</h3><blockquote>“제가 신경 쓰지 못했던 부분까지 꼼꼼하게 해주셨고 바닥도 깨끗해져서 확실히 분위기가 달라졌어요.”</blockquote><small>숨고 고객 후기</small><nav aria-label="부평 사무실 준공청소 후기 및 서비스"><a href="https://soomgo.com/review/detail/6b1b848c12d70e709774b692" target="_blank" rel="noopener noreferrer">원문 보기 ↗</a><a href="/services/commercial/post-construction-cleaning/">서비스 안내 →</a></nav></article><article class="review-card"><h3>상가청소</h3><blockquote>“작업 전에 진행 과정과 비용 관련해서 미리 말씀해 주신 점이 좋았습니다…”</blockquote><small>네이버 플레이스 · 영수증 인증</small><nav aria-label="상가청소 후기 및 서비스"><a href="https://pcmap.place.naver.com/place/2076775485/review/visitor" target="_blank" rel="noopener noreferrer">플레이스 후기 목록 ↗</a><a href="/services/commercial/store-cleaning/">서비스 안내 →</a></nav></article><article class="review-card"><h3>김포 매장 준공청소</h3><blockquote>“바닥 타일부터 벽면 몰딩, 유리창 틈새까지 정말 꼼꼼하고 깨끗하게 작업해 주셨습니다.”</blockquote><small>숨고 고객 후기</small><nav aria-label="김포 매장 준공청소 후기 및 서비스"><a href="https://soomgo.com/review/detail/6b2354adf7e82b7c03265f14" target="_blank" rel="noopener noreferrer">원문 보기 ↗</a><a href="/services/commercial/post-construction-cleaning/">서비스 안내 →</a></nav></article><article class="review-card"><h3>입주청소</h3><blockquote>“약속 시간도 정확하게 지켜주시고 마무리 정리까지 너무 깔끔했습니다!”</blockquote><small>네이버 플레이스 · 영수증 인증</small><nav aria-label="입주청소 후기 및 서비스"><a href="https://pcmap.place.naver.com/place/2076775485/review/visitor" target="_blank" rel="noopener noreferrer">플레이스 후기 목록 ↗</a><a href="/services/residential/move-in-cleaning/">서비스 안내 →</a></nav></article><article class="review-card"><h3>거주청소</h3><blockquote>“꼼꼼하게 작업해 주셔서 집이 한결 깨끗해져서 기분 좋습니다.”</blockquote><small>숨고 후기 캡처</small><nav aria-label="거주청소 후기 및 서비스"><a href="https://soomgo.com/profile/users/18604793?from=review_detail" target="_blank" rel="noopener noreferrer">숨고 프로필 ↗</a><a href="/services/residential/residential-cleaning/">서비스 안내 →</a></nav></article></div><div><a class="review-source" href="https://soomgo.com/profile/users/18604793?from=review_detail" target="_blank" rel="noopener noreferrer">숨고 후기 전체 보기 ↗</a>　<a class="review-source" href="https://pcmap.place.naver.com/place/2076775485/review/visitor" target="_blank" rel="noopener noreferrer">네이버 플레이스 후기 보기 ↗</a></div></section><section class="home-faq" aria-labelledby="home-faq-heading"><div class="home-faq-intro"><small>고객 안내</small><h2 id="home-faq-heading">상담 전에 많이 묻는 질문</h2><p>비용과 작업 범위, 상담 방법부터 확인하세요.</p></div><div class="home-faq-grid"><details><summary>특수청소란 무엇인가요?</summary><p>특수청소는 생활 오염을 닦는 일반 청소와 달리 악취, 폐기물, 배설물, 그을음, 장기간 방치된 오염처럼 현장 상태를 먼저 판단해야 하는 청소입니다. 문의 내용을 바탕으로 현장 상태를 확인해 범위와 위험 요소를 안내합니다.</p></details><details><summary>쓰레기집 청소는 어떻게 진행되나요?</summary><p>폐기물 양, 바닥 오염, 악취, 출입 조건을 먼저 확인합니다. 현장 상태에 따라 분리배출, 폐기물 처리, 바닥 청소, 추가 소독·탈취 가능 여부를 안내합니다.</p></details><details><summary>비둘기 분변 제거는 어떻게 상담하나요?</summary><p>베란다나 실외기 주변의 분변이 쌓인 위치와 범위를 알려주세요. 안전한 실내에서 찍은 사진으로 접근 가능 여부를 확인합니다. 유입 차단 시공은 제공하지 않습니다.</p></details><details><summary>사진만 보내도 견적 가능한가요?</summary><p>네, 가능합니다. 문의를 남겨주시면 현장 상태를 확인해 예상 견적을 안내드리며, 상담 과정에서 필요한 경우 사진이나 영상으로 추가 확인을 안내드릴 수 있습니다. 다만 확인되지 않은 오염이나 추가 작업이 있는 경우 현장에서 금액이 변동될 수 있습니다.</p></details><details><summary>당일 청소도 가능한가요?</summary><p>일정이 맞는 경우 당일 작업도 가능합니다. 작업 종류, 현장 상태, 이동 거리, 투입 인원에 따라 가능 여부가 달라질 수 있어 상담 시 확인이 필요합니다.</p></details><details><summary>비용은 어떻게 정해지나요?</summary><p>비용은 평수보다 현장 상태에 따라 달라지는 경우가 많습니다. 오염도, 폐기물 양, 악취, 작업 범위, 투입 인원, 장비 사용 여부를 확인한 뒤 견적을 안내드립니다. 문의를 남겨주시면 현장 상태에 맞춰 예상 비용을 먼저 안내드릴 수 있습니다.</p></details><details><summary>폐기물 처리는 포함되나요?</summary><p>현장 상태와 폐기물 양에 따라 포함 여부가 달라집니다. 생활폐기물, 대형폐기물, 음식물, 오염 물품 등은 처리 방식이 다를 수 있어 상담 시 먼저 확인합니다. 폐기물 처리 비용이 별도로 발생하는 경우 작업 전 안내드립니다.</p></details><details><summary>전국 출장도 가능한가요?</summary><p>인천 부평 본사에서 수도권을 중심으로 작업합니다. 다른 지역도 서비스와 현장 여건에 따라 전국 출장 상담이 가능합니다. 시·군·구와 작업 종류를 알려주시면 출장 가능 여부와 일정을 확인합니다.</p></details><details><summary>세금계산서나 현금영수증 발행이 가능한가요?</summary><p>네, 가능합니다. 기프트클린은 세금계산서 및 현금영수증 발행이 가능합니다. 발행이 필요하신 경우 상담 또는 예약 시 미리 말씀해주시면 안내드립니다.</p></details><details><summary>작업 후 A/S는 가능한가요?</summary><p>작업 완료 후 3일 이내 접수 가능합니다. 접수 내용을 확인한 뒤 작업 범위 내 미흡한 부분인지 안내드리며, 필요한 경우 사진이나 영상으로 추가 확인을 요청드릴 수 있습니다. 작업 완료 후 새로 발생한 오염이나 사용 중 발생한 오염은 A/S 대상에서 제외될 수 있습니다.</p></details></div><a class="home-faq-more" href="/#policy">예약·A/S 및 고객센터 안내 →</a></section><aside class="care"><span>대표 직접 관리 · 직영 전문팀 운영</span><span>인천 본사 · 수도권 중심</span><span>카드결제 · 세금계산서 발행</span><span>보험 청구용 증빙자료 제공 가능</span></aside><section class="invitation"><h2>사진으로 어디까지 알 수 있나요?</h2><p>지역과 대략적인 면적, 정리할 공간을 알려주세요. 작업 범위와 예상 비용을 안내합니다.<br>주소와 얼굴은 가리고, 사고 현장에는 촬영을 위해 들어가지 마세요.</p><a href="/#contact">온라인 견적 신청 →</a>　<a href="/#about">브랜드 소개</a>　<a href="https://giftclean.blogspot.com/">공식 블로그</a></section>
-
-</section>
-  <section id="about" class="page about-page">
-    <div class="page-inner about-main">
-      <h2>기프트클린 소개</h2>
-      <figure class="award-proof">
-       <a href="/images/trust/2026-local-brand-award-giftclean.png" target="_blank" rel="noopener noreferrer" aria-label="기프트클린 선정 이미지 원본 보기 (새 창)"><img width="976" height="976" loading="lazy" decoding="async" src="/images/trust/2026-local-brand-award-giftclean.png" alt="기프트클린 2026 지역브랜드 대상 부평구 우수청소업체 선정 이미지"></a>
-       <figcaption><span>2026 지역브랜드 대상</span><strong>부평구 우수청소업체 선정</strong><small>라이프서비스부문</small><small>주관 베스트타임즈언론사</small></figcaption>
-      </figure>
-      <div class="about-content">
-        <div class="about-block">
-          <p><strong>'기프트클린'</strong>은 깨끗한 공간을 선물한다는 의미를 담고 있습니다.</p>
-          <p>기프트클린은 쓰레기집 정리, 유품정리, 고독사 특수청소, 비둘기 분변 제거, 폐기물 처리처럼 일반 청소 기준으로 판단하기 어려운 특수현장을 중심으로 상담합니다. 입주청소, 이사청소, 사무실·상가청소도 함께 진행합니다.</p>
-          <p class="about-point">서비스의 종류는 다르지만 고객이 저희를 찾는 이유는 결국 같습니다.</p>
-          <div class="about-highlight">새로운 시작이 필요하기 때문입니다.</div>
-          <p>입주를 준비하는 공간도,<br>정리가 필요한 공간도,<br>오랫동안 손대지 못했던 공간도.</p>
-          <p>기프트클린은 현장마다 다른 상황을 확인하고 필요한 작업을 안내하며, 고객의 새로운 시작을 함께합니다.</p>
-          <div class="about-ending">깨끗한 공간,<br>새로운 시작을 선물합니다.</div>
-
-          <div class="cert-trust" aria-label="여성기업 확인 및 관련 자격 안내">
-            <div class="cert-trust-title">여성기업 확인 업체 · 관련 자격 보유</div>
-            <div class="cert-trust-people">대표 박정화 <span>|</span> 총괄대표 김수현</div>
-            <div class="cert-marquee" aria-hidden="true">
-              <div class="cert-marquee-track">
-                <img decoding="async" loading="lazy" src="images/certificates/certificates/women-company.jpg" alt="">
-                <img decoding="async" loading="lazy" src="images/certificates/certificates/park-clean.jpg" alt="">
-                <img decoding="async" loading="lazy" src="images/certificates/certificates/park-pest.jpg" alt="">
-                <img decoding="async" loading="lazy" src="images/certificates/certificates/park-estate.jpg" alt="">
-                <img decoding="async" loading="lazy" src="images/certificates/certificates/kim-clean.jpg" alt="">
-                <img decoding="async" loading="lazy" src="images/certificates/certificates/kim-pest.jpg" alt="">
-                <img decoding="async" loading="lazy" src="images/certificates/certificates/kim-estate.jpg" alt="">
-                <img decoding="async" loading="lazy" src="images/trust/2026-local-brand-award-giftclean.png" alt="기프트클린 2026 지역브랜드 대상 부평구 우수청소업체 라이프서비스부문 선정 이미지">
-                <img decoding="async" loading="lazy" src="images/certificates/certificates/women-company.jpg" alt="">
-                <img decoding="async" loading="lazy" src="images/certificates/certificates/park-clean.jpg" alt="">
-                <img decoding="async" loading="lazy" src="images/certificates/certificates/park-pest.jpg" alt="">
-                <img decoding="async" loading="lazy" src="images/certificates/certificates/park-estate.jpg" alt="">
-                <img decoding="async" loading="lazy" src="images/certificates/certificates/kim-clean.jpg" alt="">
-                <img decoding="async" loading="lazy" src="images/certificates/certificates/kim-pest.jpg" alt="">
-                <img decoding="async" loading="lazy" src="images/certificates/certificates/kim-estate.jpg" alt="">
-                <img decoding="async" loading="lazy" src="images/trust/2026-local-brand-award-giftclean.png" alt="기프트클린 2026 지역브랜드 대상 부평구 우수청소업체 라이프서비스부문 선정 이미지">
-              </div>
-            </div>
-            <div class="cert-actions">
-              <details class="cert-toggle">
-                <summary>여성기업 확인서 보기</summary>
-                <div class="cert-view cert-view-single">
-                  <img decoding="async" loading="lazy" src="images/certificates/certificates/women-company.jpg" alt="기프트클린 여성기업 확인서">
-                </div>
-              </details>
-              <details class="cert-toggle">
-                <summary>관련 자격 보기</summary>
-                <div class="cert-view">
-                  <div class="cert-person">
-                    <b>대표 박정화</b>
-                    <div class="cert-thumbs">
-                      <img decoding="async" loading="lazy" src="images/certificates/certificates/park-clean.jpg" alt="박정화 청소전문가 1급 자격증">
-                      <img decoding="async" loading="lazy" src="images/certificates/certificates/park-pest.jpg" alt="박정화 방역관리사 1급 자격증">
-                      <img decoding="async" loading="lazy" src="images/certificates/certificates/park-estate.jpg" alt="박정화 유품정리사 1급 자격증">
-                    </div>
-                  </div>
-                  <div class="cert-person">
-                    <b>총괄대표 김수현</b>
-                    <div class="cert-thumbs">
-                      <img decoding="async" loading="lazy" src="images/certificates/certificates/kim-clean.jpg" alt="김수현 청소전문가 1급 자격증">
-                      <img decoding="async" loading="lazy" src="images/certificates/certificates/kim-pest.jpg" alt="김수현 방역관리사 1급 자격증">
-                      <img decoding="async" loading="lazy" src="images/certificates/certificates/kim-estate.jpg" alt="김수현 유품정리사 1급 자격증">
-                    </div>
-                  </div>
-                </div>
-              </details>
-            </div>
-            <div class="cert-press-note">
-              <b>언론보도</b>
-              <p>베스트타임즈 관련 기사 링크입니다.</p>
-              <p><a href="https://www.besttimes.co.kr/12882" target="_blank" rel="noopener noreferrer" style="text-decoration:underline">2026 지역브랜드 대상 관련 보도 보기</a></p>
-              <p><a href="https://www.besttimes.co.kr/12883" target="_blank" rel="noopener noreferrer" style="text-decoration:underline">방문 청소 서비스 관련 보도 보기</a></p>
-            </div>
-          </div>
-
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="service" class="page">
-    <div class="page-inner">
-      <h2>특수청소 중심 서비스 안내</h2>
-      <p class="sub">특수청소는 현장마다 오염 원인, 폐기물 양, 냄새, 출입 조건이 다릅니다.<br>기프트클린은 문의 내용을 바탕으로 현장 상태를 확인하고, 작업 범위와 추가 비용 가능성, 준비사항을 안내합니다.<br><br>쓰레기집청소 · 고독사 특수청소 · 유품정리 · 화재·침수청소 · 비둘기 분변 제거 · 폐기물 처리 같은 특수현장부터 입주·이사·거주청소, 상가·식당·사무실 청소까지 진행합니다. 인천 부평 본사에서 수도권을 중심으로 작업하며, 서비스와 현장 여건에 따라 출장 여부를 안내합니다.</p>
-<div class="trust-box">
-        <b>특수현장은 가격보다<br>작업 범위 확인이 먼저입니다.</b>
-        <p>오염 범위, 악취, 폐기물, 출입 조건을 확인한 뒤<br>가능한 작업과 어려운 부분을 먼저 설명합니다.</p>
-        <p class="trust-note">동의 없는 추가 작업은 진행하지 않습니다.</p>
-      </div>
-
-      <div class="grid">
-        <div class="card"><b>🧹 특수청소</b><p>일반 청소로 끝나기 어려운 오염, 악취, 폐기물 현장을 먼저 확인합니다.</p></div>
-        <div class="card"><b>🗑 쓰레기집 청소</b><p>폐기물 양, 바닥 오염, 악취 상태를 보고 작업 인원과 범위를 산정합니다.</p></div>
-        <div class="card"><b>🤍 유품정리</b><p>남겨진 물품과 공간 상태를 확인하고 조심스럽게 정리 범위를 안내합니다.</p></div>
-        <div class="card"><b>🫧 고독사 특수청소</b><p>고인 발견 장소의 오염 범위와 악취, 폐기물 처리 필요 여부를 확인합니다.</p></div>
-        <div class="card"><b>🕊 비둘기 분변 제거</b><p>분변이 쌓인 위치와 오염 범위, 접근 조건을 확인합니다.</p></div>
-        <div class="card"><b>🚛 폐기물 처리</b><p>현장 폐기물 종류와 양에 따라 수거와 정리 범위를 안내합니다.</p></div>
-        <div class="card"><b>🔥 화재·그을음 오염 상담</b><p>그을음, 냄새, 오염 범위를 확인해 가능한 청소 범위를 안내합니다.</p><a href="/services/restoration/fire-restoration/">화재복구 안내 보기</a> · <a href="/#contact">현장 사진으로 상담하기</a></div>
-        <div class="card insurance-card">
-          <b>🧾 보험 제출 서류 지원</b>
-          <p>화재복구, 누수복구 등 보험 접수가 필요한 현장은 상담 시 필요한 서류 발급 가능 여부를 함께 안내합니다.</p>
-          <ul class="insurance-list">
-            <li>✔ 보험용 견적서</li>
-            <li>✔ 작업확인서</li>
-            <li>✔ 작업 전·후 사진</li>
-            <li>✔ 거래명세서</li>
-            <li>✔ 현금영수증</li>
-            <li>✔ 세금계산서(필요 시 상담)</li>
-          </ul>
-          <p class="insurance-note">※ 보험금 지급 여부는 보험사의 심사 및 가입 약관에 따라 달라질 수 있습니다.</p>
-        </div>
-        <div class="card"><b>🏠 입주 · 이사청소</b><p>새 공간이나 이사 후 공간도 평수와 오염도에 따라 상담합니다.</p></div>
-        <div class="card"><b>🏢 사무실 · 상가청소</b><p>업무공간과 영업공간의 상태에 맞춰 청소 범위를 안내합니다.</p></div>
-      </div>
-
-      <div class="service-detail-list" data-services-json-target="true"></div>
-
-      <div class="process flow-process" aria-label="상담부터 작업까지 진행 절차">
-        <div class="flow-step t1"><span>01</span><b>문의 상담</b></div>
-        <div class="flow-arrow">→</div>
-        <div class="flow-step t3"><span>02</span><b>예상 견적·예약금 안내</b></div>
-        <div class="flow-arrow">→</div>
-        <div class="flow-step t5"><span>03</span><b>예약금 확인 후 예약 확정</b></div>
-        <div class="flow-arrow">→</div>
-        <div class="flow-step t6"><span>04</span><b>안내사항 발송 후 작업 진행</b></div>
-        <div class="flow-arrow">→</div>
-        <div class="flow-step t7"><span>05</span><b>작업 완료 후 확인</b></div>
-      </div>
-<div class="service-area" aria-label="서비스 가능 지역 안내">
-        <div class="area-kicker">서비스 가능 지역 안내</div>
-        <h3>지역과 현장 상태를 확인한 뒤 안내드립니다</h3>
-        <p class="area-lead">인천 부평 본사에서 수도권을 중심으로 작업합니다. 서비스와 현장 여건에 따라 전국 출장 상담이 가능합니다.</p>
-
-        <div class="area-split">
-          <div class="area-box strong"><b>서비스별 전국 출장 상담</b><p>특수청소 · 쓰레기집청소 · 고독사 특수청소 · 유품정리 · 화재·침수청소 · 비둘기 분변 제거 · 폐기물 처리 · 입주·이사·거주청소 · 상가·식당·사무실 청소</p></div>
-          <div class="area-box"><b>출장비 안내</b><p>현장 상태를 기준으로 작업 범위와 일정을 안내드립니다.</p></div>
-        </div>
-
-        <p class="area-note">지역별 세부 일정은 현장 상태에 따라 조율될 수 있습니다.<br>문의를 남겨주시면 현장 상태에 맞춰 작업 범위와 예상 비용을 순차적으로 안내드립니다.</p>
-      </div>
-
-      <!-- LANDING_HOME_LINKS_START -->
-<div class="home-landing-links">
-  <h3>지역별 서비스 안내</h3>
-  <div class="home-landing-links-list">
-    <a href="/incheon-trash-cleaning/">인천 부평구 쓰레기집청소 안내</a>
-  </div>
-</div>
-      <!-- LANDING_HOME_LINKS_END -->
-
-    </div>
-  </section>
-
-  <section id="price" class="page price-page">
-    <div class="page-inner">
-      <h2>비용안내</h2><a class="line" href="/guide/">기본 범위와 추가 비용 조건 ↗</a>
-      <p class="sub price-lead">청소 비용은 평수, 오염도, 짐 유무, 폐기물 양, 작업 범위, 장비 사용 여부에 따라 달라집니다. 확정되지 않은 금액을 먼저 안내하기보다 문의 내용과 현장 상태를 확인한 뒤 예상 비용을 안내드립니다.</p>
-
-      <div class="price-grid" data-prices-json-target="true">
-        <div class="price-card">
-          <h3>특수청소 · 유품정리</h3>
-          <div class="price-row"><span>오염 범위 · 악취 · 폐기물</span><span>상담 후 안내</span></div>
-          <div class="price-row"><span>고독사 특수청소</span><span>현장 확인 후 안내</span></div>
-          <div class="price-row"><span>유품정리 · 폐기물 처리</span><span>작업 범위 확인 후 안내</span></div>
-        </div>
-
-        <div class="price-card">
-          <h3>쓰레기집 청소</h3>
-          <div class="price-row"><span>생활쓰레기 · 폐기물 양</span><span>상담 후 안내</span></div>
-          <div class="price-row"><span>악취 · 바닥 오염 · 분리배출</span><span>상담 후 안내</span></div>
-          <div class="price-row"><span>쓰리룸 이상 또는 대량 폐기물</span><span>방문견적</span></div>
-        </div>
-
-        <div class="price-card">
-          <h3>비둘기 분변 제거</h3>
-          <div class="price-row"><span>분변 제거</span><span>현장 확인 후 안내</span></div>
-          <div class="price-row"><span>오염 면적 확인</span><span>상담 후 안내</span></div>
-          <div class="price-row"><span>작업 위치와 접근 조건</span><span>별도 안내</span></div>
-        </div>
-
-        <div class="price-card">
-          <h3>입주 · 이사청소</h3>
-          <div class="price-row"><span>원룸 · 1.5룸 · 투룸</span><span>상담 후 안내</span></div>
-          <div class="price-row"><span>아파트 · 빌라 · 주택</span><span>평수 확인 후 안내</span></div>
-          <div class="price-row"><span>심한 오염 · 짐 있는 현장</span><span>상담 후 안내</span></div>
-        </div>
-      </div>
-
-      <div class="price-note">
-        <p>※ 아직 확정된 가격표가 아닌 상담 기준 안내입니다.</p>
-        <p>※ 현장 상황 및 오염도에 따라 비용이 달라질 수 있습니다.</p>
-        <p>※ 추가 작업 발생 시 사전 안내 후 진행됩니다.</p>
-        <p>※ 문의를 남겨주시면 현장 상태에 맞춰 예상 견적을 순차적으로 안내드립니다.</p>
-      </div>
-
-      <div class="price-cta">
-        <a class="price-quote-link" href="/#contact">내 현장 견적 문의하기</a>
-        <a href="https://pf.kakao.com/_lxhwGX" data-setting-href="contact.kakaoUrl" target="_blank" rel="noopener noreferrer">카카오톡으로 문의하기</a>
-      </div>
-    </div>
-  </section>
-
-  <section id="portfolio" class="page"><div class="page-inner"><section class="logbook"><h2>작업 사례</h2><div class="reports"><a href="/cases/namdong-restaurant/"><small>준공청소</small><strong>인천 남동구 식당 준공청소 ↗</strong><span>공사 직후, 개점 전 청소는 언제 잡을까요?</span></a><a href="/cases/bupyeong-duplex/"><small>거주청소</small><strong>인천 부평 복층 오피스텔 거주청소 ↗</strong><span>이사 전인데 짐이 남아 있어도 입주청소인가요?</span></a><a href="/cases/bucheon-estate/"><small>유품정리</small><strong>부천 유품정리 ↗</strong><span>가족이 현장에 계속 있어야 하나요?</span></a></div><a href="/cases/">현장 기록과 공식 블로그 보기 →</a><a href="/#contact">견적 상담하기 →</a></section></div></section>
+<section class="catalog"><div class="lead"><small>서비스 안내</small><h2>작업별 안내</h2><p>작업을 선택하면 범위와 추가 비용 조건을 확인할 수 있습니다. 도장·방수는 별도 상담 서비스입니다.</p><small class="ref">서비스 사진은 AI 참고 이미지입니다.</small></div><div class="directory"><article><img loading="lazy" src="/images/reference/special-small.webp" alt="보호복을 착용하고 물품을 분류하는 모습 · AI 참고 이미지"><a href="/services/special/"><h3><small>01</small>특수청소</h3><span class="more">자세히 보기 ↗</span></a><div><a href="/services/special/trash-cleaning/">쓰레기집청소</a><a href="/services/special/unattended-death-cleaning/">고독사청소</a><a href="/services/special/incident-cleaning/">사고현장청소</a></div></article><article><img loading="lazy" src="/images/reference/restoration-small.webp" alt="물이 고인 실내에서 흡수 장비를 사용하는 모습 · AI 참고 이미지"><a href="/services/restoration/"><h3><small>02</small>공간복구</h3><span class="more">자세히 보기 ↗</span></a><div><a href="/services/restoration/fire-restoration/">화재복구</a><a href="/services/restoration/flood-restoration/">침수복구</a><a href="/services/restoration/leak-cleanup/">누수피해청소</a></div></article><article><img loading="lazy" src="/images/reference/residential-small.webp" alt="거실 창문을 닦는 모습 · AI 참고 이미지"><a href="/services/residential/"><h3><small>03</small>주거청소</h3><span class="more">자세히 보기 ↗</span></a><div><a href="/services/residential/move-in-cleaning/">입주청소</a><a href="/services/residential/moving-cleaning/">이사청소</a><a href="/services/residential/residential-cleaning/">거주청소</a></div></article><article><img loading="lazy" src="/images/reference/commercial-small.webp" alt="넓은 로비에서 바닥 세척기를 운전하는 모습 · AI 참고 이미지"><a href="/services/commercial/"><h3><small>04</small>사업장청소</h3><span class="more">자세히 보기 ↗</span></a><div><a href="/services/commercial/post-construction-cleaning/">준공청소</a><a href="/services/commercial/post-renovation-cleaning/">인테리어후청소</a><a href="/services/commercial/store-cleaning/">상가청소</a></div></article><article><img loading="lazy" src="/images/reference/professional-small.webp" alt="주방 후드 필터를 세척하는 모습 · AI 참고 이미지"><a href="/services/professional/"><h3><small>05</small>전문청소</h3><span class="more">자세히 보기 ↗</span></a><div><a href="/services/professional/painting/">도장</a><a href="/services/professional/waterproofing/">방수</a><a href="/services/professional/window-cleaning/">유리창·외창청소</a><a href="/services/professional/hood-duct-cleaning/">후드·덕트청소</a></div></article></div></section><div class="no-photo">사진이 없어도 지역·평수·공간 상태로 상담할 수 있습니다. <a href="/guide/">비용 기준 보기 →</a></div><section class="terms-band"><h2>견적은 어떻게 정해지나요?</h2><p>면적과 오염 정도, 폐기물의 양, 추가 장비가 필요한지에 따라 달라집니다.<br>작업 전 범위와 예상 비용을 확인하세요.</p><a href="/guide/">분야별 비용 안내 →</a><a href="/#contact">견적 상담 ↗</a></section><section class="logbook"><h2>현장 기록</h2><div class="reports"><a href="/cases/namdong-restaurant/"><small>준공청소</small><strong>인천 남동구 식당 준공청소 ↗</strong><span>공사 직후, 개점 전 청소는 언제 잡을까요?</span></a><a href="/cases/parking-garage-soot/"><small>화재복구</small><strong>주차장 화재 그을음 청소 ↗</strong><span>벽면의 그을음과 오염 상태를 확인한 작업 기록입니다.</span></a><a href="/cases/wonmi-trash-cleaning/"><small>쓰레기집청소</small><strong>부천 원미구 쓰레기집청소 ↗</strong><span>생활폐기물 반출과 주방 오염 복구 작업 기록입니다.</span></a></div><h2>공식 블로그 최신 글</h2><div class="entries"><!--posts--><a href="https://blog.naver.com/krcleangod/224527027702" rel="noopener noreferrer"><small>네이버 블로그　<time datetime="2026-12-22">2026-12-22</time></small><strong>인천 준공청소 부평구에 위치한 상가청소!</strong><span>인천 준공청소는 공사가 끝난 뒤 오픈 전에 꼭 필요한 과정이에요.</span></a><a href="https://giftclean.blogspot.com/2026/12/bucheon-estate-cleaning-before-after-case.html" rel="noopener noreferrer"><small>구글 블로그　<time datetime="2026-12-16">2026-12-16</time></small><strong>부천 유품정리 실제 전후 사례 | 장롱 분해·가정폐기물 반출부터 원상복구 청소까지 | 기프트클린</strong><span>유족이 현장에 함께 계시지 않아도 유품정리를 진행할 수 있습니다.</span></a><a href="https://blog.naver.com/krcleangod/224526822927" rel="noopener noreferrer"><small>네이버 블로그　<time datetime="2026-12-22">2026-12-22</time></small><strong>부평 유품정리 비용은 왜 사진으로 먼저 확인할까요? 견적 기준과 진행 절차 | 기프트클린</strong><span>유품정리는 평수만으로 비용이 정해지지 않습니다.</span></a><a href="https://giftclean.blogspot.com/2026/12/korea-hoarding-house-cleaning-before-after-case.html" rel="noopener noreferrer"><small>구글 블로그　<time datetime="2026-12-16">2026-12-16</time></small><strong>인천 미추홀구 쓰레기집 특수청소 실제 전후 사례 | 비밀보장·비대면 폐기물 정리부터 살균까지 | 기프트클린</strong><span>이웃에게 알려지지 않도록 내용이 보이지 않는 마대로 폐기물을 담아 반출하고, 고객님이 집에 없어도 사진과 통화로 소통하는 비대면 진행이 가능합니다.</span></a><!--/posts--></div><a href="/cases/">현장 기록 전체 보기 →</a></section><section class="customer-reviews" aria-labelledby="customer-reviews-title"><h2 id="customer-reviews-title">고객이 직접 남긴 후기</h2><p>숨고와 네이버 플레이스에 게시된 실제 서비스 이용 후기의 일부를 소개합니다.</p><div class="review-grid"><article class="review-card"><h3>쓰레기집·특수청소</h3><blockquote>“버릴 물품 처리랑 마무리 정돈까지 신경 써서 해주셔서 큰 시름 덜었습니다.”</blockquote><small>네이버 플레이스 · 영수증 인증</small><nav aria-label="쓰레기집·특수청소 후기 및 서비스"><a href="https://pcmap.place.naver.com/place/2076775485/review/visitor" target="_blank" rel="noopener noreferrer">플레이스 후기 목록 ↗</a><a href="/services/special/trash-cleaning/">서비스 안내 →</a></nav></article><article class="review-card"><h3>부평 사무실 준공청소</h3><blockquote>“제가 신경 쓰지 못했던 부분까지 꼼꼼하게 해주셨고 바닥도 깨끗해져서 확실히 분위기가 달라졌어요.”</blockquote><small>숨고 고객 후기</small><nav aria-label="부평 사무실 준공청소 후기 및 서비스"><a href="https://soomgo.com/review/detail/6b1b848c12d70e709774b692" target="_blank" rel="noopener noreferrer">원문 보기 ↗</a><a href="/services/commercial/post-construction-cleaning/">서비스 안내 →</a></nav></article><article class="review-card"><h3>상가청소</h3><blockquote>“작업 전에 진행 과정과 비용 관련해서 미리 말씀해 주신 점이 좋았습니다…”</blockquote><small>네이버 플레이스 · 영수증 인증</small><nav aria-label="상가청소 후기 및 서비스"><a href="https://pcmap.place.naver.com/place/2076775485/review/visitor" target="_blank" rel="noopener noreferrer">플레이스 후기 목록 ↗</a><a href="/services/commercial/store-cleaning/">서비스 안내 →</a></nav></article><article class="review-card"><h3>김포 매장 준공청소</h3><blockquote>“바닥 타일부터 벽면 몰딩, 유리창 틈새까지 정말 꼼꼼하고 깨끗하게 작업해 주셨습니다.”</blockquote><small>숨고 고객 후기</small><nav aria-label="김포 매장 준공청소 후기 및 서비스"><a href="https://soomgo.com/review/detail/6b2354adf7e82b7c03265f14" target="_blank" rel="noopener noreferrer">원문 보기 ↗</a><a href="/services/commercial/post-construction-cleaning/">서비스 안내 →</a></nav></article><article class="review-card"><h3>입주청소</h3><blockquote>“약속 시간도 정확하게 지켜주시고 마무리 정리까지 너무 깔끔했습니다!”</blockquote><small>네이버 플레이스 · 영수증 인증</small><nav aria-label="입주청소 후기 및 서비스"><a href="https://pcmap.place.naver.com/place/2076775485/review/visitor" target="_blank" rel="noopener noreferrer">플레이스 후기 목록 ↗</a><a href="/services/residential/move-in-cleaning/">서비스 안내 →</a></nav></article><article class="review-card"><h3>거주청소</h3><blockquote>“꼼꼼하게 작업해 주셔서 집이 한결 깨끗해져서 기분 좋습니다.”</blockquote><small>숨고 후기 캡처</small><nav aria-label="거주청소 후기 및 서비스"><a href="https://soomgo.com/profile/users/18604793?from=review_detail" target="_blank" rel="noopener noreferrer">숨고 프로필 ↗</a><a href="/services/residential/residential-cleaning/">서비스 안내 →</a></nav></article></div><div><a class="review-source" href="https://soomgo.com/profile/users/18604793?from=review_detail" target="_blank" rel="noopener noreferrer">숨고 후기 전체 보기 ↗</a>　<a class="review-source" href="https://pcmap.place.naver.com/place/2076775485/review/visitor" target="_blank" rel="noopener noreferrer">네이버 플레이스 후기 보기 ↗</a></div></section><section class="home-faq" aria-labelledby="home-faq-heading"><div class="home-faq-intro"><small>고객 안내</small><h2 id="home-faq-heading">상담 전에 많이 묻는 질문</h2><p>비용과 작업 범위, 상담 방법부터 확인하세요. <a href="/guide/">예상 비용 계산기 보기 ↗</a></p></div><div class="home-faq-grid"><details><summary>특수청소란 무엇인가요?</summary><p>특수청소는 생활 오염을 닦는 일반 청소와 달리 악취, 폐기물, 배설물, 그을음, 장기간 방치된 오염처럼 현장 상태를 먼저 판단해야 하는 청소입니다. 문의 내용을 바탕으로 현장 상태를 확인해 범위와 위험 요소를 안내합니다.</p></details><details><summary>쓰레기집 청소는 어떻게 진행되나요?</summary><p>폐기물 양, 바닥 오염, 악취, 출입 조건을 먼저 확인합니다. 현장 상태에 따라 분리배출, 폐기물 처리, 바닥 청소, 추가 소독·탈취 가능 여부를 안내합니다.</p></details><details><summary>비둘기 분변 제거는 어떻게 상담하나요?</summary><p>베란다나 실외기 주변의 분변이 쌓인 위치와 범위를 알려주세요. 안전한 실내에서 찍은 사진으로 접근 가능 여부를 확인합니다. 분변 제거와 오염 표면 청소 범위만 안내합니다.</p></details><details><summary>사진이나 실명·상세주소 없이 첫 상담이 가능한가요?</summary><p>사진이나 실명·상세주소를 먼저 보내지 않으셔도 상담 가능합니다. 지역과 대략적인 평수, 현장 상태만 알려주세요. 비대면 작업 및 작업 전후 사진 전달이 필요한 경우 사전 협의합니다. 카카오톡 또는 전화로 먼저 상담할 수 있으며, 온라인 견적 접수는 성함과 연락처가 필요합니다.</p></details><details><summary>당일 청소도 가능한가요?</summary><p>일정이 맞는 경우 당일 작업도 가능합니다. 작업 종류, 현장 상태, 이동 거리, 투입 인원에 따라 가능 여부가 달라질 수 있어 상담 시 확인이 필요합니다.</p></details><details><summary>비용은 어떻게 정해지나요?</summary><p>예상 비용 계산기에서 14개 서비스를 선택할 수 있습니다. 확정 기준이 있는 서비스는 평수·기종에 따라 참고 금액을 안내하고, 거주청소·상가·사무실 청소·침수·수해복구·곰팡이 제거·주방·후드·덕트·외창·외벽 청소·도장·방수(보조)는 금액 대신 상담을 안내합니다. 상태·면적에 따라 비용이 크게 달라져요. 사진 없이 1분만 알려 주시면 바로 예상 금액 안내해 드려요. 부가세 포함 · 추가 작업은 사전 안내 및 동의 후 진행</p></details><details><summary>폐기물 처리는 포함되나요?</summary><p>현장 상태와 폐기물 양에 따라 포함 여부가 달라집니다. 생활폐기물, 대형폐기물, 음식물, 오염 물품 등은 처리 방식이 다를 수 있어 상담 시 먼저 확인합니다. 폐기물 처리 비용이 별도로 발생하는 경우 작업 전 안내드립니다. 별도 협의 기준은 폐기물 처리 1톤 한 차 450,000~550,000원, 사다리차 기본 350,000원·추가 시간당 50,000원입니다. 부가세 포함 · 추가 작업은 사전 안내 및 동의 후 진행</p></details><details><summary>전국 출장도 가능한가요?</summary><p>인천 부평 본사에서 수도권을 중심으로 작업합니다. 다른 지역도 서비스와 현장 여건에 따라 전국 출장 상담이 가능합니다. 시·군·구와 작업 종류를 알려주시면 출장 가능 여부와 일정을 확인합니다.</p></details><details><summary>세금계산서나 현금영수증 발행이 가능한가요?</summary><p>네, 가능합니다. 기프트클린은 세금계산서 및 현금영수증 발행이 가능합니다. 발행이 필요하신 경우 상담 또는 예약 시 미리 말씀해주시면 안내드립니다.</p></details><details><summary>작업 후 A/S는 가능한가요?</summary><p>작업 완료 후 3일 이내 접수 가능합니다. 접수 내용을 확인한 뒤 작업 범위 내 미흡한 부분인지 안내드리며, 필요한 경우 사진이나 영상으로 추가 확인을 요청드릴 수 있습니다. 작업 완료 후 새로 발생한 오염이나 사용 중 발생한 오염은 A/S 대상에서 제외될 수 있습니다.</p></details><details><summary>입주·이사청소와 준공청소 예상 비용은 얼마인가요?</summary><p>입주·이사청소는 평당 15,000원·최소 시작가 300,000원, 준공청소는 평당 15,000~18,000원·최소 시작가 350,000원입니다. 실제 면적과 오염 상태 등에 따라 달라질 수 있습니다. 부가세 포함 · 추가 작업은 사전 안내 및 동의 후 진행</p></details><details><summary>쓰레기집·고독사·화재복구·유품정리 예상 비용은 얼마인가요?</summary><p>쓰레기집청소: 10평 이하 500,000~1,200,000원 / 10평 초과~20평 미만 1,200,000~1,800,000원 / 20평 이상 1,800,000원~ 현장 협의. 고독사청소: 10평 이하 1,000,000~1,800,000원 / 10평 초과~20평 미만 1,500,000~2,800,000원 / 20평 이상 2,500,000원~ 현장 협의. 화재복구(기본): 10평 이하 1,000,000~1,800,000원 / 10평 초과~20평 미만 1,800,000~2,500,000원 / 20평 이상 2,200,000원~ 현장 협의. 유품정리: 10평 이하 500,000~1,200,000원 / 10평 초과~20평 미만 1,000,000~1,800,000원 / 20평 이상 1,800,000원~ 현장 협의. 모두 참고 예상 범위입니다. 부가세 포함 · 추가 작업은 사전 안내 및 동의 후 진행</p></details><details><summary>에어컨 분해청소 예상 비용은 얼마인가요?</summary><p>벽걸이 100,000원 / 스탠드 170,000원 / 시스템 4WAY 180,000~240,000원입니다. 기종과 현장 조건에 따라 최종 비용은 상담으로 확인합니다. 부가세 포함 · 추가 작업은 사전 안내 및 동의 후 진행</p></details></div></section>
 <section id="journal" class="page"><div class="page-inner"><section class="logbook"><h2>현장 기록</h2><div class="reports"><a href="/cases/namdong-restaurant/"><small>준공청소</small><strong>인천 남동구 식당 준공청소 ↗</strong><span>공사 직후, 개점 전 청소는 언제 잡을까요?</span></a><a href="/cases/bupyeong-duplex/"><small>거주청소</small><strong>인천 부평 복층 오피스텔 거주청소 ↗</strong><span>이사 전인데 짐이 남아 있어도 입주청소인가요?</span></a><a href="/cases/bucheon-estate/"><small>유품정리</small><strong>부천 유품정리 ↗</strong><span>가족이 현장에 계속 있어야 하나요?</span></a></div><a href="/cases/">현장 기록과 공식 블로그 보기 →</a><a href="/#contact">견적 상담하기 →</a></section></div></section>
 <section id="policy" class="page">
     <div class="page-inner">
@@ -1269,15 +1488,18 @@ html.gift-panels-ready .contact-backup{display:none!important}
       <div id="faq" class="faq-grid" data-faq-json-target="true">
 <div class="faq-card"><b>특수청소란 무엇인가요?</b><p>특수청소는 생활 오염을 닦는 일반 청소와 달리 악취, 폐기물, 배설물, 그을음, 장기간 방치된 오염처럼 현장 상태를 먼저 판단해야 하는 청소입니다. 문의 내용을 바탕으로 현장 상태를 확인해 범위와 위험 요소를 안내합니다.</p></div>
 <div class="faq-card"><b>쓰레기집 청소는 어떻게 진행되나요?</b><p>폐기물 양, 바닥 오염, 악취, 출입 조건을 먼저 확인합니다. 현장 상태에 따라 분리배출, 폐기물 처리, 바닥 청소, 추가 소독·탈취 가능 여부를 안내합니다.</p></div>
-<div class="faq-card"><b>비둘기 분변 제거는 어떻게 상담하나요?</b><p>베란다나 실외기 주변의 분변이 쌓인 위치와 범위를 알려주세요. 안전한 실내에서 찍은 사진으로 접근 가능 여부를 확인합니다. 유입 차단 시공은 제공하지 않습니다.</p></div>
-<div class="faq-card"><b>사진만 보내도 견적 가능한가요?</b><p>네, 가능합니다. 문의를 남겨주시면 현장 상태를 확인해 예상 견적을 안내드리며, 상담 과정에서 필요한 경우 사진이나 영상으로 추가 확인을 안내드릴 수 있습니다. 다만 확인되지 않은 오염이나 추가 작업이 있는 경우 현장에서 금액이 변동될 수 있습니다.</p></div>
+<div class="faq-card"><b>비둘기 분변 제거는 어떻게 상담하나요?</b><p>베란다나 실외기 주변의 분변이 쌓인 위치와 범위를 알려주세요. 안전한 실내에서 찍은 사진으로 접근 가능 여부를 확인합니다. 분변 제거와 오염 표면 청소 범위만 안내합니다.</p></div>
+<div class="faq-card"><b>사진이나 실명·상세주소 없이 첫 상담이 가능한가요?</b><p>사진이나 실명·상세주소를 먼저 보내지 않으셔도 상담 가능합니다. 지역과 대략적인 평수, 현장 상태만 알려주세요. 비대면 작업 및 작업 전후 사진 전달이 필요한 경우 사전 협의합니다. 카카오톡 또는 전화로 먼저 상담할 수 있으며, 온라인 견적 접수는 성함과 연락처가 필요합니다.</p></div>
 <div class="faq-card"><b>당일 청소도 가능한가요?</b><p>일정이 맞는 경우 당일 작업도 가능합니다. 작업 종류, 현장 상태, 이동 거리, 투입 인원에 따라 가능 여부가 달라질 수 있어 상담 시 확인이 필요합니다.</p></div>
-<div class="faq-card"><b>비용은 어떻게 정해지나요?</b><p>비용은 평수보다 현장 상태에 따라 달라지는 경우가 많습니다. 오염도, 폐기물 양, 악취, 작업 범위, 투입 인원, 장비 사용 여부를 확인한 뒤 견적을 안내드립니다. 문의를 남겨주시면 현장 상태에 맞춰 예상 비용을 먼저 안내드릴 수 있습니다.</p></div>
-<div class="faq-card"><b>폐기물 처리는 포함되나요?</b><p>현장 상태와 폐기물 양에 따라 포함 여부가 달라집니다. 생활폐기물, 대형폐기물, 음식물, 오염 물품 등은 처리 방식이 다를 수 있어 상담 시 먼저 확인합니다. 폐기물 처리 비용이 별도로 발생하는 경우 작업 전 안내드립니다.</p></div>
+<div class="faq-card"><b>비용은 어떻게 정해지나요?</b><p>예상 비용 계산기에서 14개 서비스를 선택할 수 있습니다. 확정 기준이 있는 서비스는 평수·기종에 따라 참고 금액을 안내하고, 거주청소·상가·사무실 청소·침수·수해복구·곰팡이 제거·주방·후드·덕트·외창·외벽 청소·도장·방수(보조)는 금액 대신 상담을 안내합니다. 상태·면적에 따라 비용이 크게 달라져요. 사진 없이 1분만 알려 주시면 바로 예상 금액 안내해 드려요. 부가세 포함 · 추가 작업은 사전 안내 및 동의 후 진행</p></div>
+<div class="faq-card"><b>폐기물 처리는 포함되나요?</b><p>현장 상태와 폐기물 양에 따라 포함 여부가 달라집니다. 생활폐기물, 대형폐기물, 음식물, 오염 물품 등은 처리 방식이 다를 수 있어 상담 시 먼저 확인합니다. 폐기물 처리 비용이 별도로 발생하는 경우 작업 전 안내드립니다. 별도 협의 기준은 폐기물 처리 1톤 한 차 450,000~550,000원, 사다리차 기본 350,000원·추가 시간당 50,000원입니다. 부가세 포함 · 추가 작업은 사전 안내 및 동의 후 진행</p></div>
 <div class="faq-card"><b>전국 출장도 가능한가요?</b><p>인천 부평 본사에서 수도권을 중심으로 작업합니다. 다른 지역도 서비스와 현장 여건에 따라 전국 출장 상담이 가능합니다. 시·군·구와 작업 종류를 알려주시면 출장 가능 여부와 일정을 확인합니다.</p></div>
 <div class="faq-card"><b>세금계산서나 현금영수증 발행이 가능한가요?</b><p>네, 가능합니다. 기프트클린은 세금계산서 및 현금영수증 발행이 가능합니다. 발행이 필요하신 경우 상담 또는 예약 시 미리 말씀해주시면 안내드립니다.</p></div>
 <div class="faq-card"><b>작업 후 A/S는 가능한가요?</b><p>작업 완료 후 3일 이내 접수 가능합니다. 접수 내용을 확인한 뒤 작업 범위 내 미흡한 부분인지 안내드리며, 필요한 경우 사진이나 영상으로 추가 확인을 요청드릴 수 있습니다. 작업 완료 후 새로 발생한 오염이나 사용 중 발생한 오염은 A/S 대상에서 제외될 수 있습니다.</p></div>
-      </div>
+<div class="faq-card"><b>입주·이사청소와 준공청소 예상 비용은 얼마인가요?</b><p>입주·이사청소는 평당 15,000원·최소 시작가 300,000원, 준공청소는 평당 15,000~18,000원·최소 시작가 350,000원입니다. 실제 면적과 오염 상태 등에 따라 달라질 수 있습니다. 부가세 포함 · 추가 작업은 사전 안내 및 동의 후 진행</p></div>
+<div class="faq-card"><b>쓰레기집·고독사·화재복구·유품정리 예상 비용은 얼마인가요?</b><p>쓰레기집청소: 10평 이하 500,000~1,200,000원 / 10평 초과~20평 미만 1,200,000~1,800,000원 / 20평 이상 1,800,000원~ 현장 협의. 고독사청소: 10평 이하 1,000,000~1,800,000원 / 10평 초과~20평 미만 1,500,000~2,800,000원 / 20평 이상 2,500,000원~ 현장 협의. 화재복구(기본): 10평 이하 1,000,000~1,800,000원 / 10평 초과~20평 미만 1,800,000~2,500,000원 / 20평 이상 2,200,000원~ 현장 협의. 유품정리: 10평 이하 500,000~1,200,000원 / 10평 초과~20평 미만 1,000,000~1,800,000원 / 20평 이상 1,800,000원~ 현장 협의. 모두 참고 예상 범위입니다. 부가세 포함 · 추가 작업은 사전 안내 및 동의 후 진행</p></div>
+<div class="faq-card"><b>에어컨 분해청소 예상 비용은 얼마인가요?</b><p>벽걸이 100,000원 / 스탠드 170,000원 / 시스템 4WAY 180,000~240,000원입니다. 기종과 현장 조건에 따라 최종 비용은 상담으로 확인합니다. 부가세 포함 · 추가 작업은 사전 안내 및 동의 후 진행</p></div>
+</div>
 
       <h2 class="policy-title">자세한 안내사항</h2>
       <p class="policy-source-note">본 안내사항은 기프트클린 예약·작업·A/S 운영정책을 기준으로 안내됩니다.</p>
@@ -1286,14 +1508,14 @@ html.gift-panels-ready .contact-backup{display:none!important}
         <details><summary>예약금 환불 기준</summary><div class="policy-content"><ul><li>작업일 기준 7일 전 취소 : 예약금 100% 환불</li><li>작업일 기준 3~6일 전 취소 : 예약금 50% 환불</li><li>작업일 기준 2일 전 ~ 당일 취소 : 예약금 환불 불가</li></ul><p>※ 일정 변경은 작업일 기준 3일 전까지 1회 가능합니다.</p><p>※ 고객 연락 두절, 고객 부재, 현장 출입 불가, 주소 오기재 등의 경우 예약금은 환불되지 않습니다.</p><p>※ 천재지변, 사고, 입원 등 불가피한 사유는 협의 후 처리될 수 있습니다.</p><p>※ 기프트클린의 귀책사유로 예약을 취소하는 경우 예약금은 전액 환불됩니다.</p></div></details>
         <details><summary>현장 환불 기준</summary><div class="policy-content"><ul><li>작업 시작 전 : 예약금 환불 기준 적용</li><li>작업 시작 후 단순 변심에 따른 환불은 원칙적으로 어렵습니다. 실제 완료한 작업과 이미 발생한 비용을 기준으로 정산하며, 관계 법령 및 업체 귀책 등 예외 사유를 확인합니다.</li><li>고객 요청으로 작업이 중단된 경우 진행된 작업 범위에 대한 비용이 발생할 수 있습니다.</li><li>현장 상태가 상담 내용과 현저히 다른 경우 추가 비용 안내 후 고객이 변경 견적을 거부하는 경우에는 귀책사유와 이미 발생한 비용을 확인하여 정산합니다.</li></ul><p>※ 고객의 미고지 또는 현장 상태 상이를 이유로 기프트클린의 귀책사유까지 면제되는 것은 아닙니다.</p></div></details>
         <details><summary>문의 견적 안내</summary><div class="policy-content"><ul><li>문의 내용을 바탕으로 안내되는 예상 견적이며 실제 현장 확인 후 금액이 변동될 수 있습니다.</li><li>문의 시 확인되지 않은 오염, 폐기물, 추가 공간은 별도 안내 후 진행됩니다.</li></ul></div></details>
-        <details><summary>현장 상태 고지 의무</summary><div class="policy-content"><ul><li>고객은 오염 상태, 폐기물, 반려동물, 해충 발생 여부 등을 사전에 알려주셔야 합니다.</li><li>미고지 사항으로 작업이 어려운 경우 일정 변경 또는 추가 비용이 발생할 수 있습니다.</li></ul><p>※ 본 조항은 기프트클린 또는 작업자의 고의·과실로 발생한 책임까지 고객에게 전가하는 내용이 아닙니다.</p></div></details>
+        <details><summary>현장 상태 고지 의무</summary><div class="policy-content"><ul><li>고객은 오염 상태, 폐기물, 반려동물, 곤충 등 현장 위생상 위험 요소 발생 여부 등을 사전에 알려주셔야 합니다.</li><li>미고지 사항으로 작업이 어려운 경우 일정 변경 또는 추가 비용이 발생할 수 있습니다.</li></ul><p>※ 본 조항은 기프트클린 또는 작업자의 고의·과실로 발생한 책임까지 고객에게 전가하는 내용이 아닙니다.</p></div></details>
         <details><summary>작업 범위</summary><div class="policy-content"><ul><li>상담 시 안내된 범위 내에서 작업이 진행됩니다.</li><li>추가 작업 요청 시 별도 비용이 발생할 수 있습니다.</li><li>현장 상태에 따라 작업 시간 및 인원이 변경될 수 있습니다.</li></ul></div></details>
         <details><summary>추가 비용 발생 가능 항목</summary><div class="policy-content"><ul><li>상담 내용과 다른 오염 상태</li><li>과도한 폐기물 발생</li><li>추가 공간 발생</li><li>추가 작업 요청</li><li>사다리차 및 스카이 장비 사용</li><li>폐기물 처리 비용</li><li>유료 주차비</li><li>특수 약품 및 장비 사용</li></ul><p>※ 고객의 사전 동의 없이 임의로 추가비용을 청구하지 않습니다. 다만 즉각적인 안전조치가 필요한 경우에는 최소 범위의 비용이 발생할 수 있으며 가능한 즉시 안내합니다.</p></div></details>
         <details><summary>고객 준비사항</summary><div class="policy-content"><ul><li>귀중품, 현금, 중요 서류는 사전에 보관 부탁드립니다.</li><li>파손 우려 물품은 사전 이동 부탁드립니다.</li><li>반려동물은 안전한 공간에 분리 부탁드립니다.</li></ul></div></details>
         <details><summary>작업 결과 확인</summary><div class="policy-content"><ul><li>작업 완료 후 고객 확인을 원칙으로 합니다.</li><li>고객 확인 및 잔금 결제는 확인 당시 육안으로 보이는 작업 결과에 대한 확인이며, 작업 당시 발견하기 어려웠던 누락·파손 또는 기프트클린의 귀책사유에 관한 고객의 권리를 제한하지 않습니다.</li><li>확인 과정에서 미흡한 부분이 발견되면 현장에서 가능한 범위 내에서 우선 보완합니다.</li></ul></div></details>
         <details><summary>비대면 작업</summary><div class="policy-content"><ul><li>비대면 작업 시 사진 및 영상으로 결과를 전달해 드립니다.</li><li>고객은 전달된 자료로 확인 가능한 범위에서 결과를 확인하며, 비대면 작업에도 A/S 정책이 동일하게 적용됩니다.</li></ul></div></details>
         <details><summary>A/S 정책</summary><div class="policy-content"><ul><li>작업 완료 후 3일 이내 접수 가능합니다.</li><li>접수 내용을 확인한 뒤 A/S 여부를 안내하며, 필요한 경우 사진이나 영상으로 추가 확인을 요청드릴 수 있습니다.</li><li>작업 범위 내 미흡한 청소</li><li>작업 누락 부위</li><li>작업 전 안내된 범위 내 보완 요청</li></ul><p>※ 접수 기한은 신속한 보완서비스 운영을 위한 기준이며, 기프트클린 또는 작업자의 고의·과실로 발생한 손해나 관련 법령에 따른 고객의 권리를 제한하지 않습니다.</p></div></details>
-        <details><summary>A/S 제외 항목</summary><div class="policy-content"><ul><li>작업 완료 후 발생한 오염</li><li>고객 사용 중 발생한 오염</li><li>가구, 가전제품 이동 후 발견된 오염</li><li>건물 및 자재의 노후화</li><li>변색, 부식, 백화 현상</li><li>기존 스크래치 및 숨은 하자</li><li>작업 전부터 존재하던 파손</li><li>곰팡이 재발</li><li>비둘기 재유입</li></ul><p>※ 아래 재유입 관련 안내는 과거 시공 계약에 해당하며 기존 계약상 권리는 유지됩니다. 현재 유입 차단 시공은 제공하지 않습니다.</p><p>※ 비둘기 재유입의 경우 시공 문제로 확인되는 경우에 한하여 별도 확인 후 A/S가 진행될 수 있습니다.</p><p>※ 새로운 유입경로 발생, 건물 구조 변경, 외부 환경 변화 등으로 인한 재유입은 A/S 대상에서 제외됩니다.</p><p>※ 건물 구조상 완전한 차단이 어려운 경우가 있을 수 있으며, 이에 따른 재유입은 A/S 대상에서 제외됩니다.</p><p>※ 위 제외 항목에 해당하더라도 기프트클린 또는 작업자의 고의·과실로 직접 발생한 손해까지 당연히 제외되는 것은 아닙니다.</p></div></details>
+        <details><summary>A/S 제외 항목</summary><div class="policy-content"><ul><li>작업 완료 후 발생한 오염</li><li>고객 사용 중 발생한 오염</li><li>가구, 가전제품 이동 후 발견된 오염</li><li>건물 및 자재의 노후화</li><li>변색, 부식, 백화 현상</li><li>기존 스크래치 및 숨은 하자</li><li>작업 전부터 존재하던 파손</li><li>곰팡이 재발</li><li>비둘기 재유입</li></ul><p>※ 아래 재유입 관련 안내는 과거 시공 계약에 해당하며 기존 계약상 권리는 유지됩니다. 현재 상담 범위는 비둘기 분변 제거에 한합니다.</p><p>※ 비둘기 재유입의 경우 시공 문제로 확인되는 경우에 한하여 별도 확인 후 A/S가 진행될 수 있습니다.</p><p>※ 새로운 유입경로 발생, 건물 구조 변경, 외부 환경 변화 등으로 인한 재유입은 A/S 대상에서 제외됩니다.</p><p>※ 건물 구조상 완전한 차단이 어려운 경우가 있을 수 있으며, 이에 따른 재유입은 A/S 대상에서 제외됩니다.</p><p>※ 위 제외 항목에 해당하더라도 기프트클린 또는 작업자의 고의·과실로 직접 발생한 손해까지 당연히 제외되는 것은 아닙니다.</p></div></details>
         <details><summary>폐기물 처리</summary><div class="policy-content"><ul><li>폐기물 처리 비용은 지역 및 품목에 따라 달라질 수 있습니다.</li><li>냉장고, 세탁기, 매트리스 등 일부 품목은 별도 비용이 발생할 수 있습니다.</li></ul></div></details>
         <details><summary>유품 및 귀중품 관련 안내</summary><div class="policy-content"><p>유품, 귀중품, 현금, 귀금속, 통장, 신분증, 중요 서류 등은 고객 또는 유가족이 사전에 직접 확인 및 보관해 주셔야 합니다.</p><p>기프트클린은 고객이 지정한 작업 범위 내에서 작업을 진행하며, 미확인 유품 및 귀중품의 분실, 훼손, 누락에 대해서는 책임이 제한될 수 있습니다. 다만 기프트클린 또는 작업자의 고의·과실로 발생한 분실·훼손은 관련 법령에 따라 처리합니다.</p><p>유품정리 서비스의 경우에도 귀중품, 현금, 중요 서류는 작업 전 고객 또는 유가족이 우선 확인하는 것을 권장드립니다.</p><p>작업 중 발견되는 유품 및 귀중품은 고객에게 안내할 수 있으나, 보관·감정·분류 의무는 없습니다.</p></div></details>
         <details><summary>결제 안내</summary><div class="policy-content"><ul><li>작업 완료 후 당일 결제를 원칙으로 합니다.</li><li>카드결제, 계좌이체, 현금결제가 가능합니다.</li><li>현금영수증 및 세금계산서는 요청 시 발행 가능합니다.</li><li>추가 작업 발생 시 사전 안내 후 진행합니다.</li></ul></div></details>

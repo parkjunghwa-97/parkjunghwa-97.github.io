@@ -14,7 +14,7 @@
   const DRAFT_SAVE_DELAY = 500;
   const JSON_PREVIEW_LIMIT = 3600;
 
-  const serviceOptions = ['특수청소', '쓰레기집청소', '유품정리', '화재복구', '누수복구', '비둘기퇴치', '입주청소'];
+  const serviceOptions = ['특수청소', '쓰레기집청소', '유품정리', '화재복구', '누수복구', '비둘기 분변 제거', '입주청소'];
   // sections는 PR-D1a부터 Worker의 SAVE_WHITELIST에 등록되어 saveTargetTypes에도
   // 포함합니다. 다른 7개 타입과 동일하게 refreshRemoteContent 백그라운드 sha 조회,
   // JSON 관리 화면의 저장 대상 미리보기에도 자동으로 포함됩니다.
