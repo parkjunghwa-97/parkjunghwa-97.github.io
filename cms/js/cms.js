@@ -376,6 +376,7 @@
     landing: 'SEO 랜딩페이지 관리',
     sections: '섹션 표시 관리',
     json: 'JSON 관리',
+    marketing: '마케팅 통계',
     settings: '설정'
   };
 
