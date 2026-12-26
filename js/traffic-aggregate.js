@@ -49,6 +49,35 @@ if(!api)return;
 const send=body=>{
  try{fetch(endpoint,{method:'POST',body,mode:'no-cors',credentials:'omit',referrerPolicy:'no-referrer',keepalive:true}).catch(()=>{});}catch{}
 };
+// Form diagnostics: once per page load, no persistent identifiers or field values.
+if(location.pathname==='/'){
+ const form=document.querySelector('form.contact-form');
+ const anchor=form?.querySelector('#request-service');
+ if(form&&anchor){
+  let opened=false,started=false,visible=false,timer=null;
+  const clear=()=>{if(timer!==null){clearTimeout(timer);timer=null;}};
+  const open=()=>{if(!opened){opened=true;send(new URLSearchParams({event:'form_open'}));}};
+  const start=e=>{
+   if(!e.isTrusted||!e.target?.matches?.('select:not([disabled]),input:not([type="hidden"]):not([disabled]),textarea:not([disabled])')||!form.contains(e.target))return;
+   if(!started){clear();open();started=true;send(new URLSearchParams({event:'form_start'}));}
+  };
+  form.addEventListener('input',start,true);
+  form.addEventListener('change',start,true);
+  const update=()=>{
+   clear();
+   if(!opened&&visible&&document.visibilityState==='visible'){
+    timer=setTimeout(()=>{timer=null;if(visible&&document.visibilityState==='visible')open();},1000);
+   }
+  };
+  if(typeof IntersectionObserver==='function'){
+   const observer=new IntersectionObserver(entries=>{
+    for(const e of entries)if(e.target===anchor){visible=e.isIntersecting&&e.intersectionRatio>=0.5;update();}
+   },{threshold:[0,0.5]});
+   observer.observe(anchor);
+   document.addEventListener('visibilitychange',update);
+  }
+ }
+}
 let lastKind='',lastAt=0;
 document.addEventListener('click',e=>{
  if(!e.isTrusted||e.defaultPrevented)return;
@@ -65,3 +94,4 @@ window.GiftAggregateInquiry=function(freshSuccess){
  send(new URLSearchParams({event:'inquiry',channel}));
 };
 })();
+

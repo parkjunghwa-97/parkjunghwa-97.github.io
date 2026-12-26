@@ -47,4 +47,5 @@ import json, hashlib
 for name, digest in json.loads((root/'scripts/metrics-pages.json').read_text()).items():
  if hashlib.sha256((root/name).read_bytes()).hexdigest()!=digest:continue
  target=out/name
- target.write_text(target.read_text().replace('</body>','<script defer src="/js/public-metrics.js"></script><script defer src="/js/traffic-aggregate.js?v=110"></script></body>'))
+ target.write_text(target.read_text().replace('</body>','<script defer src="/js/public-metrics.js"></script><script defer src="/js/traffic-aggregate.js?v=form-funnel-01"></script></body>'))
+
