@@ -1,11 +1,19 @@
 <?xml version='1.0' encoding='utf-8'?>
 <rss xmlns:atom="http://www.w3.org/2005/Atom" version="2.0">
   <channel>
-    <title>기프트클린 현장 기록 및 지역별 서비스 안내</title>
+    <title>기프트클린 현장 기록 및 청소·정리 가이드</title>
     <link>https://xn--vk1by2k4ygtjy88bcjm.kr/</link>
-    <description>기프트클린 공식 홈페이지의 공개 작업 기록과 지역별 상담·비용 안내</description>
+    <description>기프트클린 공식 홈페이지의 공개 작업 기록, 청소·정리 가이드와 지역별 상담·비용 안내</description>
     <language>ko</language>
     <atom:link href="https://xn--vk1by2k4ygtjy88bcjm.kr/rss.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>상속포기 전에 유품정리를 해도 될까요? 폐기 전 확인사항 | 기프트클린</title>
+      <link>https://xn--vk1by2k4ygtjy88bcjm.kr/guide/inheritance-estate-clearing/</link>
+      <guid isPermaLink="true">https://xn--vk1by2k4ygtjy88bcjm.kr/guide/inheritance-estate-clearing/</guid>
+      <category>유품정리 정보 안내</category>
+      <description>상속포기·한정승인 전 유품 폐기 시 주의할 점, 보관 서류와 물품, 임대주택 정리 및 유품정리 비용 상담 방법을 안내합니다.</description>
+      <pubDate>Sat, 26 Dec 2026 16:30:04 +0000</pubDate>
+    </item>
     <item>
       <title>부산 서구 오피스텔 쓰레기집청소 실제 사례 | 기프트클린</title>
       <link>https://xn--vk1by2k4ygtjy88bcjm.kr/cases/busan-seogu-officetel-trash-cleaning/</link>

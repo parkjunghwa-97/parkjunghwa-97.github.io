@@ -4,7 +4,7 @@
   "cases/bupyeong-duplex/index.html": "551ada259027da5a2d5354d451f0c23ccfa58d584299cfc072835fb3c96e8949",
   "cases/namdong-restaurant/index.html": "fac9a75aeb6ee3ee894e0d83c388a92a3ea5c3a1f19736af5420b961b6c40b86",
   "cases/new-apartment-checklist.html": "b82b2422faf13d08ff9732c0569f6c61659851341be5f84f988d6a1cef91b225",
-  "guide/index.html": "2c902a9f83e2b202ecdd692d20b169e7a2c10d8fc12c4284d38653471c5f2c42",
+  "guide/index.html": "22a1e607336ee814f3c974d3c0b0b8bae0bdb62959deda5a2660ca5cf44e86f9",
   "incheon-trash-cleaning/index.html": "e90d2a3b5a10b49edb9bde4167f075458bdbdb06f5359c12cfb2035eb8571a21",
   "regions/index.html": "cc224e23a419c7d82aac1f359393ccd9d63b14775490e3601dc27b597fc40640",
   "services/index.html": "35b7560a02f49599f9e35f5a4956eea926c766d49c23814e145cd1b753b71ad7",
@@ -38,7 +38,7 @@
   "services/restoration/flood-restoration/index.html": "1ac591504ba0998b900a4263213f1424da0705c95698f490bbe4c0cf9d7e0bd1",
   "services/restoration/leak-cleanup/index.html": "a0fd5a08333d503b48a014a41a631ee5643c85605db2595fad88afe44e8c6258",
   "services/special/index.html": "ed1fd0abd2bddfda2e7a6e0c66ba1a8aca54f933a29699be74ff7791ae456ad1",
-  "services/special/estate-clearing/index.html": "3d58e000663737f2cb7f3f2e2603179e4195c606f17056960e3087e8c28f10d0",
+  "services/special/estate-clearing/index.html": "762046636fab5caea5a430616f33b9bb9c5c4f890239b9dc464c557b39b161b8",
   "services/special/odor-removal/index.html": "38d514b2127d907378e819ada6103dc0837f12928eeaa56732813fe83b38c14b",
   "services/special/trash-cleaning/index.html": "2232f656a38f13c21146b66d598890024c87e6457b6220fa846b2067a8f66ee6",
   "services/special/vacant-property-clearing/index.html": "39ba98e2b47d796807ba859081406ce03616b62e07cf523a802b425786fda943",
@@ -50,7 +50,8 @@
   "areas/bupyeong/trash-cleaning/index.html": "f90a256f9d411b39025357ebcc15d4a4a577ca955f46e3501602ad5789c67876",
   "areas/bupyeong/lonely-death-cleaning/index.html": "865ebf7e28c4f82584c4e9c4c9378941d458e016fc74c13ddfb8ded9bd962411",
   "areas/incheon/fire-restoration/index.html": "2f3b585d1d159e53d61a14959fb74fe8f9f902f55b99e9c1429c41194b360a90",
-  "areas/bupyeong/estate-clearing/index.html": "0ae4a302c28d0be5c5c025b339595709983dd11d32ae8bc444aa23cb7dfcd021",
+  "areas/bupyeong/estate-clearing/index.html": "b4b19d9be1b69f78aac70e6db29b06f4846b23c46577e367fde025f538fe1454",
   "areas/bupyeong/post-construction/index.html": "9500de156b57bf8ac6daa8468cc8704e7d316545e0bd0a1558966bb36c67aedf",
-  "cases/busan-seogu-officetel-trash-cleaning/index.html": "0292e134d699ffcd962b7bef49317f41e9d39c70c2b63684f41da0c50ba2e8db"
+  "cases/busan-seogu-officetel-trash-cleaning/index.html": "0292e134d699ffcd962b7bef49317f41e9d39c70c2b63684f41da0c50ba2e8db",
+  "guide/inheritance-estate-clearing/index.html": "c4cd1e0fbf814a5dd503ae788a5e3bf196bc2c0b092c01920967d0d8e13113fd"
 }
