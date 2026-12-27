@@ -166,6 +166,16 @@
     var contactSubmitting = false;
     var CONTACT_TIMEOUT_MS = 15000;
 
+    function contactClock(){
+      try{
+        if(typeof performance !== 'undefined' && typeof performance.now === 'function'){
+          return performance.now();
+        }
+      }catch(_){}
+      return null;
+    }
+    var contactOpenedAt = contactClock();
+
     function newContactSubmissionKey(){
       try{
         if(window.crypto && typeof window.crypto.randomUUID === 'function'){ return window.crypto.randomUUID(); }
@@ -229,6 +239,14 @@
         }
       }
 
+      // Optional spam signals only; never include raw autofilled trap text.
+      var trap = form.querySelector('input[name="contactTrap"]');
+      if(trap){ body.set('contactTrap', trap.value.trim() ? '1' : ''); }
+      var contactNow = contactClock();
+      if(contactOpenedAt !== null && contactNow !== null && Number.isFinite(contactNow) && Number.isFinite(contactOpenedAt) && contactNow >= contactOpenedAt){
+        body.set('contactElapsedMs', String(Math.min(86400000, Math.floor(contactNow - contactOpenedAt))));
+      }
+
       var areaField = form.querySelector('#request-area');
       var area = areaField ? areaField.value.trim().replace(/ *평$/, '').replace(',', '.') : '';
       if(area){
@@ -247,7 +265,7 @@
           return res.text().then(function(text){
             var data = null;
             try{ data = JSON.parse(text); }catch(err){ data = null; }
-            if(!res.ok || !data || data.result !== 'success'){
+            if(!res.ok || !data || (data.result !== 'success' && data.result !== 'held')){
               throw new Error((data && data.message) ? data.message : ('접수 확인 실패 (' + res.status + ')'));
             }
             var rid = (typeof data.receptionId === 'string') ? data.receptionId.trim() : '';
@@ -260,6 +278,18 @@
           });
         })
         .then(function(data){
+          if(data.result === 'held'){
+            clearTimeout(timer);
+            contactSubmitting = false;
+            submitBtn.disabled = false;
+            submitBtn.textContent = '견적 문의 남기기';
+            // A held record is not a normal reception; keep the form and retry key.
+            if(successBox){
+              successBox.textContent = '문의가 검토 대기 상태입니다. 급하시면 전화 또는 카카오톡으로 문의해주세요.';
+              successBox.style.display = 'block';
+            }
+            return;
+          }
           // Non-blocking aggregate only after confirmed new reception; no form values.
           try {
             if(data.duplicate === false && typeof window.GiftAggregateInquiry === 'function'){
@@ -275,6 +305,7 @@
             successBox.style.display = 'block';
           }
           form.reset();
+          contactOpenedAt = contactClock();
           var keyInput = form.querySelector('input[name="submissionKey"]');
           if(keyInput){ keyInput.value = ''; }
         })
