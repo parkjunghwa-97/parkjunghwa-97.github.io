@@ -26,13 +26,49 @@ function detect(search,referrer,origin){
  }catch{}
  return '';
 }
+// Only known AI names and exact public provider hosts. No raw URL is transmitted.
+const aiGroups={
+ ChatGPT:['chatgpt','chatgpt.com','chat.openai.com'],
+ Gemini:['gemini','gemini.google.com'],
+ Perplexity:['perplexity','perplexity.ai','www.perplexity.ai'],
+ Copilot:['copilot','copilot.microsoft.com'],
+ Claude:['claude','claude.ai']
+};
+const aiHosts={
+ ChatGPT:['chatgpt.com','www.chatgpt.com','chat.openai.com'],
+ Gemini:['gemini.google.com'],
+ Perplexity:['perplexity.ai','www.perplexity.ai'],
+ Copilot:['copilot.microsoft.com'],
+ Claude:['claude.ai','www.claude.ai']
+};
+function detectAI(search,referrer,origin){
+ try{
+  const params=new URLSearchParams(search);
+  const vals=params.getAll('utm_source');
+  if(vals.length>1)return '';
+  let seen='';
+  if(referrer){
+   const ref=new URL(referrer);
+   if(ref.origin===origin||ref.protocol!=='https:')return '';
+   const host=ref.hostname.toLowerCase().replace(/\.$/,'');
+   seen=Object.keys(aiHosts).find(k=>aiHosts[k].includes(host))||'';
+  }
+  if(vals.length){
+   const token=vals[0].trim().toLowerCase();
+   const explicit=Object.keys(aiGroups).find(k=>aiGroups[k].includes(token))||'';
+   if(!explicit||seen&&seen!==explicit||referrer&&!seen&&detect('',referrer,origin))return '';
+   return explicit;
+  }
+  return seen;
+ }catch{return '';}
+}
 function clickKind(raw){
  try{const u=new URL(raw);if(u.protocol==='tel:'&&u.pathname.replace(/-/g,'')==='01041229207')return 'phone';
  if(u.protocol==='https:'&&u.hostname==='pf.kakao.com'&&u.pathname.replace(/\/$/,'')==='/_lxhwGX')return 'kakao';}catch{}
  return '';
 }
 function clickBody(raw){const e=clickKind(raw);return e?new URLSearchParams({event:e}):null;}
-const api={detect,clickKind,clickBody};
+const api={detect,detectAI,clickKind,clickBody};
 if(typeof module!=='undefined')module.exports=api;
 else root.GiftTrafficAggregate=api;
 })(typeof window==='undefined'?null:window);
@@ -49,6 +85,19 @@ if(!api)return;
 const send=body=>{
  try{fetch(endpoint,{method:'POST',body,mode:'no-cors',credentials:'omit',referrerPolicy:'no-referrer',keepalive:true}).catch(()=>{});}catch{}
 };
+const ai=api.detectAI(location.search,document.referrer,location.origin);
+if(ai){
+ let counted=false;
+ const countEntry=()=>{
+  if(!counted&&document.visibilityState==='visible'){
+   counted=true;
+   send(new URLSearchParams({event:'ai_entry',ai}));
+   document.removeEventListener('visibilitychange',countEntry);
+  }
+ };
+ document.addEventListener('visibilitychange',countEntry);
+ countEntry();
+}
 // Form diagnostics: once per page load, no persistent identifiers or field values.
 if(location.pathname==='/'){
  const form=document.querySelector('form.contact-form');
@@ -90,8 +139,10 @@ document.addEventListener('click',e=>{
 // The caller passes a boolean, not contact response, reception ID, input values, exact time or URL.
 window.GiftAggregateInquiry=function(freshSuccess){
  if(freshSuccess!==true)return;
- const channel=api.detect(location.search,document.referrer,location.origin)||'미확인';
- send(new URLSearchParams({event:'inquiry',channel}));
+ const channel=ai?'미확인':api.detect(location.search,document.referrer,location.origin)||'미확인';
+ const payload=new URLSearchParams({event:'inquiry',channel});
+ if(ai)payload.set('ai',ai);
+ send(payload);
 };
 })();
 
