@@ -1863,6 +1863,11 @@ html.gift-panels-ready .contact-backup{display:none!important}
             <textarea id="request-message" name="message" placeholder="오염 상태, 짐 유무, 폐기물 여부 등을 적어주세요."></textarea>
           </div>
 
+          <div hidden inert style="display:none!important">
+            <label for="request-contact-trap">이 항목은 비워 두세요.</label>
+            <input type="text" id="request-contact-trap" name="contactTrap" tabindex="-1" autocomplete="off" value="">
+          </div>
+
           <input type="hidden" name="photoMethod" value="카카오톡 또는 문자">
           <input type="hidden" name="source" value="홈페이지">
 
@@ -1920,5 +1925,5 @@ html.gift-panels-ready .contact-backup{display:none!important}
   <!-- LANDING_TEMPLATE_CONTACTBAR_END -->
 
 
-<script defer src="/js/atelier.js?v=110"></script><script defer src="/js/restoration-film.js?v=20261226"></script></body>
+<script defer src="/js/atelier.js?v=contact-spam-01"></script><script defer src="/js/restoration-film.js?v=20261226"></script></body>
 </html>
