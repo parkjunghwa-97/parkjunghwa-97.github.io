@@ -28,15 +28,26 @@
    if(e.key==='Escape'&&menu.classList.contains('open')){expand(false);button.focus()}
  });
  if(!screen)return;
- let legacy;
+ let legacy,legacyCss,legacyJs;
+ function loadPanelFile(el,insert){
+   return new Promise((ok,fail)=>{
+     el.onload=ok;
+     el.onerror=()=>{el.remove();fail(new Error('online panel resource unavailable'))};
+     insert(el);
+   });
+ }
  function loadPanels(){
    if(legacy)return legacy;
-   const css=document.createElement('link');
-   css.rel='stylesheet';css.href='/css/style.css';
-   const js=document.createElement('script');js.src='/js/script.js?v=contact-spam-01';
-   legacy=Promise.all([css,js].map(el=>new Promise((ok,fail)=>{el.onload=ok;el.onerror=fail})));
-   document.getElementById('brand-layout').before(css);
-   document.body.append(js);
+   if(!legacyCss){
+     const css=document.createElement('link');
+     css.rel='stylesheet';css.href='/css/style.css';
+     legacyCss=loadPanelFile(css,el=>document.getElementById('brand-layout').before(el)).catch(error=>{legacyCss=undefined;throw error});
+   }
+   if(!legacyJs){
+     const js=document.createElement('script');js.src='/js/script.js?v=contact-spam-01';
+     legacyJs=loadPanelFile(js,el=>document.body.append(el)).catch(error=>{legacyJs=undefined;throw error});
+   }
+   legacy=Promise.all([legacyCss,legacyJs]).catch(error=>{legacy=undefined;throw error});
    return legacy;
  }
  async function route(){
@@ -49,6 +60,7 @@
      if(typeof window.showPage!=='function'||typeof window.handleContactSubmit!=='function')throw new Error('online panels unavailable');
      if((location.hash.slice(1)||'home')===name)window.showPage(name,true);
      document.documentElement.classList.add('gift-panels-ready');
+     document.getElementById('panel-retry')?.remove();
      const send=document.querySelector('.contact-form .submit-btn');
      if(send&&!document.querySelector('.contact-form')?.matches('[aria-busy="true"]')&&send.textContent.trim()==='견적 문의 남기기')send.disabled=false;
    }catch{
@@ -57,11 +69,20 @@
        const retry=document.createElement('p');
        retry.id='panel-retry';retry.setAttribute('role','alert');
        retry.textContent='온라인 화면을 불러오지 못했습니다. 아래 전화 또는 카카오톡으로 직접 문의하실 수 있습니다.';
+       const again=document.createElement('button');
+       again.type='button';again.textContent='다시 불러오기';
+       again.addEventListener('click',async()=>{again.disabled=true;try{await route()}finally{again.disabled=false}});
+       retry.append(' ',again);
        mast.after(retry);
      }
    }
  }
  window.addEventListener('hashchange',route);
+ document.addEventListener('click',e=>{
+   if(!document.getElementById('panel-retry'))return;
+   const link=e.target.closest?.('a[href]');
+   if(link&&link.origin===location.origin&&link.pathname===location.pathname&&link.search===location.search&&link.hash===location.hash)route();
+ });
  if(location.hash)route();
  document.querySelector('.contact-form')?.addEventListener('submit',e=>{
    if(typeof window.handleContactSubmit!=='function'){e.preventDefault();e.stopImmediatePropagation()}
