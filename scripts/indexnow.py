@@ -1,4 +1,4 @@
-"""Notify Naver IndexNow only after a successful first-attempt main deployment.
+"""Notify the shared IndexNow service only after a successful first-attempt main deployment.
 Only new/changed canonical public HTML listed in sitemap.xml is eligible.
 No retries of a POST; status records prevent ambiguous re-submissions.
 """
@@ -21,7 +21,12 @@ HOST = "xn--vk1by2k4ygtjy88bcjm.kr"
 BASE = "https://" + HOST
 KEY = "d214807dc4c8fc21617a4fbd708328ba"
 KEY_URL = BASE + "/" + KEY + ".txt"
-ENDPOINT = "https://searchadvisor.naver.com/indexnow"
+ENDPOINT = "https://api.indexnow.org/indexnow"
+# One specific definitively rejected 422 batch from the initial Naver-specific path.
+# No ambiguous/pending/accepted batches are retried. Recovery occurs only on the
+# first successful deployment after reviewed migration to the official shared endpoint.
+REJECTED_COMMIT = "6addabca46272891c3f95ed5447540f2c674a360"
+PRE_REJECTION_BASE = "9da4d17dd2c7034c64222890de54d4d06915adb4"
 CONTEXT = "indexnow/public-pages-v1"
 REPO = "parkjunghwa-97/parkjunghwa-97.github.io"
 MAX_BYTES = 10 * 1024 * 1024
@@ -148,6 +153,21 @@ def previous_baseline(head):
         previous = sha
     raise ValueError("notification baseline unavailable")
 
+def recovery_base(base):
+    if base != REJECTED_COMMIT:
+        return base
+    mark = github_status(base)
+    if (mark and mark.get("state") == "failure"
+        and mark.get("description") == "IndexNow HTTP 422; not automatically retried"):
+        # The prior batch was definitively rejected, not accepted. The old base
+        # retains the same changed public HTML set; submission remains bounded
+        # by the current deployed snapshot and one pre-send marker.
+        if git("merge-base", "--is-ancestor", PRE_REJECTION_BASE, base, required=False) is None:
+            raise ValueError("recovery baseline is not an ancestor")
+        print("Recover one definitively rejected batch via official shared endpoint")
+        return PRE_REJECTION_BASE
+    return base
+
 def live_matches(url, expected):
     for _ in range(3):
         status, data, headers = request(url, headers={"Cache-Control": "no-cache", "User-Agent": "GiftClean-Search-Verification/1.0"})
@@ -179,7 +199,7 @@ def notify():
         github_status(head, "success", "Initial install baseline; no IndexNow request")
         print("Initial install baseline; no IndexNow request")
         return
-    base = previous_baseline(head)
+    base = recovery_base(previous_baseline(head))
     urls = changed(base, head)
     if not urls:
         github_status(head, "success", "No new or changed public HTML; no IndexNow request")

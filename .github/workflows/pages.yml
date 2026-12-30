@@ -98,7 +98,7 @@ jobs:
         with:
           fetch-depth: 0
           persist-credentials: false
-      - name: Notify Naver of verified canonical changes
+      - name: Notify IndexNow of verified canonical changes
         env:
           GITHUB_TOKEN: ${{ github.token }}
           DEPLOYED_PAGE_HASHES: ${{ needs.deploy.outputs.indexnow_page_hashes }}
