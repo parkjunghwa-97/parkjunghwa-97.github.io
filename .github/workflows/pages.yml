@@ -18,6 +18,8 @@ concurrency:
 
 jobs:
   deploy:
+    outputs:
+      indexnow_page_hashes: ${{ steps.indexnow_snapshot.outputs.page_hashes }}
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
@@ -32,6 +34,8 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 20
+      - name: Verify IndexNow safeguards offline
+        run: python3 scripts/test-indexnow.py
       - name: Stage reviewed static pages
         run: python3 scripts/stage.py
       - name: Refresh verified search feeds
@@ -46,6 +50,11 @@ jobs:
           mkdir -p .rss-cache
           cp -n scripts/rss-seed/*.json .rss-cache/
           python3 scripts/sync.py _site .rss-cache
+      - name: Snapshot deployed public pages for IndexNow
+        id: indexnow_snapshot
+        if: github.event_name == 'push' && github.run_attempt == 1
+        continue-on-error: true
+        run: python3 scripts/indexnow.py snapshot _site >> "$GITHUB_OUTPUT"
       - uses: actions/cache/save@v4
         with:
           path: .rss-cache
@@ -59,3 +68,22 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+
+  notify_indexnow:
+    needs: deploy
+    if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' && github.run_attempt == 1 && needs.deploy.result == 'success' }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      statuses: write
+    steps:
+      - name: Checkout deployed revision
+        uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Notify Naver of verified canonical changes
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          DEPLOYED_PAGE_HASHES: ${{ needs.deploy.outputs.indexnow_page_hashes }}
+        run: python3 scripts/indexnow.py notify
