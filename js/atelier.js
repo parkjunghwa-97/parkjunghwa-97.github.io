@@ -29,12 +29,38 @@
  });
  if(!screen)return;
  let legacy,legacyCss,legacyJs;
+ const PANEL_LOAD_TIMEOUT_MS=10000;
+ let pendingPanelFiles=0,routeTicket=0,panelTimedOut=false;
  function loadPanelFile(el,insert){
    return new Promise((ok,fail)=>{
-     el.onload=ok;
-     el.onerror=()=>{el.remove();fail(new Error('online panel resource unavailable'))};
-     insert(el);
+     let settled=false;
+     pendingPanelFiles++;
+     const finish=(success,error)=>{
+       if(settled)return;
+       settled=true;
+       pendingPanelFiles--;
+       el.onload=null;
+       el.onerror=null;
+       if(success){ok();return;}
+       el.remove();
+       fail(error||new Error('online panel resource unavailable'));
+     };
+     el.onload=()=>finish(true);
+     el.onerror=()=>finish(false);
+     try{insert(el)}catch(error){finish(false,error)}
    });
+ }
+ function waitForPanels(promise){
+   let timer;
+   const deadline=new Promise((_,reject)=>{
+     timer=setTimeout(()=>{
+       const error=new Error('online panel resource timeout');
+       error.code='PANEL_LOAD_TIMEOUT';
+       reject(error);
+     },PANEL_LOAD_TIMEOUT_MS);
+   });
+   // The route may stop waiting, but the original resource is not loaded twice.
+   return Promise.race([promise,deadline]).finally(()=>clearTimeout(timer));
  }
  function loadPanels(){
    if(legacy)return legacy;
@@ -51,19 +77,24 @@
    return legacy;
  }
  async function route(){
+   const ticket=++routeTicket;
    dismiss();
    const name=location.hash.slice(1)||'home';
    if(!document.getElementById(name)?.classList.contains('page'))return;
    if(name==='home'&&!legacy)return;
    try{
-     await loadPanels();
+     await waitForPanels(loadPanels());
+     if(ticket!==routeTicket)return;
      if(typeof window.showPage!=='function'||typeof window.handleContactSubmit!=='function')throw new Error('online panels unavailable');
+     panelTimedOut=false;
      if((location.hash.slice(1)||'home')===name)window.showPage(name,true);
      document.documentElement.classList.add('gift-panels-ready');
      document.getElementById('panel-retry')?.remove();
      const send=document.querySelector('.contact-form .submit-btn');
      if(send&&!document.querySelector('.contact-form')?.matches('[aria-busy="true"]')&&send.textContent.trim()==='견적 문의 남기기')send.disabled=false;
-   }catch{
+   }catch(error){
+     if(ticket!==routeTicket)return;
+     panelTimedOut=error?.code==='PANEL_LOAD_TIMEOUT';
      document.documentElement.classList.remove('gift-panels-ready');
      if(!document.getElementById('panel-retry')){
        const retry=document.createElement('p');
@@ -71,7 +102,15 @@
        retry.textContent='온라인 화면을 불러오지 못했습니다. 아래 전화 또는 카카오톡으로 직접 문의하실 수 있습니다.';
        const again=document.createElement('button');
        again.type='button';again.textContent='다시 불러오기';
-       again.addEventListener('click',async()=>{again.disabled=true;try{await route()}finally{again.disabled=false}});
+       again.addEventListener('click',async()=>{
+         again.disabled=true;
+         try{
+           // A resource still pending after the deadline could execute late.
+           // Reload the same document instead of inserting a second script.
+           if(panelTimedOut&&pendingPanelFiles>0){++routeTicket;location.reload();return;}
+           await route();
+         }finally{again.disabled=false}
+       });
        retry.append(' ',again);
        mast.after(retry);
      }
