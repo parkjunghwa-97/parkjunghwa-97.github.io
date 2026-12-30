@@ -69,6 +69,14 @@ class IndexNowTests(unittest.TestCase):
         a=self.run_notify(initial=True)
         self.assertNotIn(("request",m.ENDPOINT),a)
         self.assertIn(("status","success"),a)
+    def test_recovery_only_specific_definite_rejection(self):
+        status={"state":"failure","description":"IndexNow HTTP 422; not automatically retried"}
+        with patch.object(m,"github_status",return_value=status),patch.object(m,"git",return_value=b""):
+            self.assertEqual(m.recovery_base(m.REJECTED_COMMIT),m.PRE_REJECTION_BASE)
+            self.assertEqual(m.recovery_base("b"*40),"b"*40)
+        for mark in [None,{"state":"success","description":"accepted"},{"state":"pending"},{"state":"error"},{"state":"failure","description":"IndexNow HTTP 500; not automatically retried"}]:
+            with patch.object(m,"github_status",return_value=mark):
+                self.assertEqual(m.recovery_base(m.REJECTED_COMMIT),m.REJECTED_COMMIT)
     def test_duplicate(self):
         self.assertNotIn(('request',m.ENDPOINT),self.run_notify(existing={'state':'pending'}))
     def test_accepted(self):
