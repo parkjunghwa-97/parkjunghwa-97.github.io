@@ -18,6 +18,9 @@ for loc in ET.parse(out/'sitemap.xml').iterfind('.//{*}loc'):
  if 'noindex' in page.read_text() or 'href="'+loc.text+'"' not in page.read_text():raise ValueError(path)
  # Explicit single square icon URL for eligible public pages; /favicon.ico is fallback.
  markup=page.read_text()
+ if page == out/'index.html':
+  if markup.count('/js/atelier.js?v=contact-spam-01')!=1:raise ValueError('atelier cache version drift')
+  markup=markup.replace('/js/atelier.js?v=contact-spam-01','/js/atelier.js?v=quote-retry-01')
  if markup.count('</head>') != 1:raise ValueError(path)
  # Preserve search metadata and JSON-LD; correct only generic social-preview logo tags.
  # Standard fallback referrer policy is explicit; no restrictive CSP or DNS changes here.
@@ -47,5 +50,5 @@ import json, hashlib
 for name, digest in json.loads((root/'scripts/metrics-pages.json').read_text()).items():
  if hashlib.sha256((root/name).read_bytes()).hexdigest()!=digest:continue
  target=out/name
- target.write_text(target.read_text().replace('</body>','<script defer src="/js/public-metrics.js"></script><script defer src="/js/traffic-aggregate.js?v=ai-entry-01"></script></body>'))
+ target.write_text(target.read_text().replace('</body>','<script defer src="/js/public-metrics.js?v=profile-metrics-01"></script><script defer src="/js/traffic-aggregate.js?v=profile-metrics-01"></script></body>'))
 

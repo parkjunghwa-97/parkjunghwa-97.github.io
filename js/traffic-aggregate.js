@@ -12,9 +12,21 @@ const groups={
  '스레드':{tokens:['threads','threadsnet'],domains:['threads.net','threads.com']},
  '틱톡':{tokens:['tiktok','tt','tiktokads'],domains:['tiktok.com']}
 };
+const approvedProfilePairs={naverplace:['profile','네이버'],kakao:['profile','카카오'],tiktok:['bio','틱톡'],instagram:['bio','인스타그램'],youtube:['bio','유튜브'],threads:['bio','스레드']};
+function detectProfile(search){
+ try{const p=new URLSearchParams(search),s=p.getAll('utm_source'),m=p.getAll('utm_medium');
+  if(s.length!==1||m.length!==1||!Object.prototype.hasOwnProperty.call(approvedProfilePairs,s[0])||m[0]!==approvedProfilePairs[s[0]][0])return '';
+  return s[0];
+ }catch{return '';}
+}
 function detect(search,referrer,origin){
  try {
-   const raw=new URLSearchParams(search).get('utm_source')||'';
+   const params=new URLSearchParams(search);
+   const sources=params.getAll('utm_source'),medium=params.getAll('utm_medium');
+   if(sources.length>1||medium.length>1)return '';
+   const raw=sources[0]||'';
+   const pair=detectProfile(search);
+   if(pair)return approvedProfilePairs[pair][1];
    const tokens=raw.length<=64?raw.toLowerCase().split(/[^a-z0-9]+/):[];
    const hits=Object.keys(groups).filter(k=>tokens.some(t=>groups[k].tokens.includes(t)));
    if(hits.length===1)return hits[0];
@@ -68,7 +80,7 @@ function clickKind(raw){
  return '';
 }
 function clickBody(raw){const e=clickKind(raw);return e?new URLSearchParams({event:e}):null;}
-const api={detect,detectAI,clickKind,clickBody};
+const api={detect,detectAI,detectProfile,clickKind,clickBody};
 if(typeof module!=='undefined')module.exports=api;
 else root.GiftTrafficAggregate=api;
 })(typeof window==='undefined'?null:window);
@@ -86,6 +98,24 @@ const send=body=>{
  try{fetch(endpoint,{method:'POST',body,mode:'no-cors',credentials:'omit',referrerPolicy:'no-referrer',keepalive:true}).catch(()=>{});}catch{}
 };
 const ai=api.detectAI(location.search,document.referrer,location.origin);
+const profile=(()=>{
+ const source=api.detectProfile(location.search);
+ if(!source)return '';
+ try{if(document.referrer){const ref=new URL(document.referrer);if(ref.origin===location.origin||!['https:','http:'].includes(ref.protocol))return '';}}catch{return '';}
+ return source;
+})();
+if(profile){
+ let counted=false;
+ const countProfile=()=>{
+  if(!counted&&document.visibilityState==='visible'){
+   counted=true;
+   send(new URLSearchParams({event:'profile_entry',profile}));
+   document.removeEventListener('visibilitychange',countProfile);
+  }
+ };
+ document.addEventListener('visibilitychange',countProfile);
+ countProfile();
+}
 if(ai){
  let counted=false;
  const countEntry=()=>{
