@@ -4,6 +4,13 @@ import re
 root=Path(__file__).resolve().parents[1]
 out=root/'_site'
 if out.exists():raise SystemExit('Use fresh checkout or move old _site first')
+# Fail before producing a deployable directory if an approved source drifts.
+import json, hashlib
+reviewed=json.loads((root/'scripts/metrics-pages.json').read_text())
+for name, digest in reviewed.items():
+ source=root/name
+ if not source.is_file() or hashlib.sha256(source.read_bytes()).hexdigest()!=digest:
+  raise ValueError('Approved metrics source mismatch; review and explicitly update hash: '+name)
 out.mkdir()
 for p in root.iterdir():
  if p.name in {'images','css','js','data','fonts','cases','cms','areas','services','terms','guide','careers','regions','incheon-trash-cleaning','fire-restoration'}:shutil.copytree(p,out/p.name)
@@ -20,7 +27,7 @@ for loc in ET.parse(out/'sitemap.xml').iterfind('.//{*}loc'):
  markup=page.read_text()
  if page == out/'index.html':
   if markup.count('/js/atelier.js?v=contact-spam-01')!=1:raise ValueError('atelier cache version drift')
-  markup=markup.replace('/js/atelier.js?v=contact-spam-01','/js/atelier.js?v=quote-retry-01')
+  markup=markup.replace('/js/atelier.js?v=contact-spam-01','/js/atelier.js?v=quote-retry-02')
  if markup.count('</head>') != 1:raise ValueError(path)
  # Preserve search metadata and JSON-LD; correct only generic social-preview logo tags.
  # Standard fallback referrer policy is explicit; no restrictive CSP or DNS changes here.
@@ -46,9 +53,10 @@ for loc in ET.parse(out/'sitemap.xml').iterfind('.//{*}loc'):
  page.write_text(markup.replace('</head>','<link rel="icon" type="image/png" sizes="192x192" href="/favicon.png"></head>'))
 
 # Reviewed public documents only. Changes require fresh privacy review.
-import json, hashlib
-for name, digest in json.loads((root/'scripts/metrics-pages.json').read_text()).items():
- if hashlib.sha256((root/name).read_bytes()).hexdigest()!=digest:continue
+for name in reviewed:
  target=out/name
- target.write_text(target.read_text().replace('</body>','<script defer src="/js/public-metrics.js?v=profile-metrics-01"></script><script defer src="/js/traffic-aggregate.js?v=profile-metrics-01"></script></body>'))
+ markup=target.read_text()
+ if markup.count('</body>')!=1 or '/js/public-metrics.js' in markup or '/js/traffic-aggregate.js' in markup:
+  raise ValueError('Invalid analytics insertion target: '+name)
+ target.write_text(markup.replace('</body>','<script defer src="/js/public-metrics.js?v=profile-metrics-01"></script><script defer src="/js/traffic-aggregate.js?v=profile-metrics-01"></script></body>'))
 
