@@ -80,7 +80,16 @@ function clickKind(raw){
  return '';
 }
 function clickBody(raw){const e=clickKind(raw);return e?new URLSearchParams({event:e}):null;}
-const api={detect,detectAI,detectProfile,clickKind,clickBody};
+// A guide navigation click is not a page load or calculator/contract conversion.
+function guideClickBody(raw,origin,path,profile){
+ try{
+  const u=new URL(raw);
+  if(path==='/guide/'||u.origin!==origin||u.protocol!=='https:'||u.username||u.password||u.pathname!=='/guide/'||u.search||u.hash)return null;
+  const source=Object.prototype.hasOwnProperty.call(approvedProfilePairs,profile)?profile:'unknown';
+  return new URLSearchParams({event:'guide_click',profile:source});
+ }catch{return null;}
+}
+const api={detect,detectAI,detectProfile,clickKind,clickBody,guideClickBody};
 if(typeof module!=='undefined')module.exports=api;
 else root.GiftTrafficAggregate=api;
 })(typeof window==='undefined'?null:window);
@@ -165,6 +174,18 @@ document.addEventListener('click',e=>{
  const kind=body.get('event'),now=performance.now();if(lastKind===kind&&now-lastAt<650)return;
  lastKind=kind;lastAt=now;send(body);
 },true);
+// Separate from phone/kakao deduplication. Only trusted, uncancelled guide link activations.
+// The already-approved same-page profile classification is reused; no cross-page tracking.
+let lastGuideAt=-Infinity;
+window.addEventListener('click',e=>{
+ const blocked=v=>v===true||v===1||v==='1'||v==='yes';
+ if(navigator.globalPrivacyControl||blocked(navigator.doNotTrack)||blocked(window.doNotTrack)||blocked(navigator.msDoNotTrack))return;
+ if(!e.isTrusted||e.defaultPrevented||document.visibilityState!=='visible')return;
+ const a=e.target?.closest?.('a[href]');if(!a)return;
+ const body=api.guideClickBody(a.href,location.origin,location.pathname,profile);if(!body)return;
+ const now=performance.now();if(now-lastGuideAt<650)return;
+ lastGuideAt=now;send(body);
+});
 // Invoke once only on confirmed, nonduplicate (duplicate===false) successful quote.
 // The caller passes a boolean, not contact response, reception ID, input values, exact time or URL.
 window.GiftAggregateInquiry=function(freshSuccess){
