@@ -58,5 +58,5 @@ for name in reviewed:
  markup=target.read_text()
  if markup.count('</body>')!=1 or '/js/public-metrics.js' in markup or '/js/traffic-aggregate.js' in markup:
   raise ValueError('Invalid analytics insertion target: '+name)
- target.write_text(markup.replace('</body>','<script defer src="/js/public-metrics.js?v=profile-metrics-01"></script><script defer src="/js/traffic-aggregate.js?v=profile-metrics-01"></script></body>'))
+ target.write_text(markup.replace('</body>','<script defer src="/js/public-metrics.js?v=profile-metrics-01"></script><script defer src="/js/traffic-aggregate.js?v=guide-click-02"></script></body>'))
 
